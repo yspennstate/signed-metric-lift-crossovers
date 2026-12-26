@@ -1,0 +1,224 @@
+{
+  "arxiv": {
+    "nlin/0304046": {
+      "id": "nlin/0304046v1",
+      "title": "The spin contribution to the form factor of quantum graphs",
+      "authors": [
+        "Jens Bolte",
+        "Jonathan Harrison"
+      ],
+      "published": "2003-04-24",
+      "journal_ref": "J. Phys. A: Math. Gen. 36 (2003) L433-L440",
+      "doi": "10.1088/0305-4470/36/27/101"
+    },
+    "chao-dyn/9812005": {
+      "id": "chao-dyn/9812005v2",
+      "title": "Periodic Orbit Theory and Spectral Statistics for Quantum Graphs",
+      "authors": [
+        "Tsampikos Kottos",
+        "Uzy Smilansky"
+      ],
+      "published": "1998-11-29",
+      "journal_ref": "",
+      "doi": "10.1006/aphy.1999.5904"
+    },
+    "nlin/0402029": {
+      "id": "nlin/0402029v2",
+      "title": "Universal spectral statistics in quantum graphs",
+      "authors": [
+        "Sven Gnutzmann",
+        "Alexander Altland"
+      ],
+      "published": "2004-02-18",
+      "journal_ref": "",
+      "doi": "10.1103/PhysRevLett.93.194101"
+    },
+    "nlin/0107056": {
+      "id": "nlin/0107056v2",
+      "title": "The Leading Off-Diagonal Correction to the Form Factor of Large Graphs",
+      "authors": [
+        "Gregory Berkolaiko",
+        "Holger Schanz",
+        "Robert S. Whitney"
+      ],
+      "published": "2001-07-24",
+      "journal_ref": "Phys. Rev. Lett. 88 (2002) 104101",
+      "doi": "10.1103/PhysRevLett.88.104101"
+    },
+    "nlin/0205014": {
+      "id": "nlin/0205014v2",
+      "title": "Form factor for a family of quantum graphs: An expansion to third order",
+      "authors": [
+        "Gregory Berkolaiko",
+        "Holger Schanz",
+        "Robert S. Whitney"
+      ],
+      "published": "2002-05-08",
+      "journal_ref": "J. Phys. A 36 8373-8392 (2003)",
+      "doi": "10.1088/0305-4470/36/31/303"
+    },
+    "2604.12690": {
+      "id": "2604.12690v2",
+      "title": "Quantum graph models of quantum chaos: an introduction and some recent applications",
+      "authors": [
+        "Gregory Berkolaiko",
+        "Sven Gnutzmann"
+      ],
+      "published": "2026-04-14",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "1911.05705": {
+      "id": "1911.05705v1",
+      "title": "On the Relativized Alon Eigenvalue Conjecture II: Asymptotic Expansion Theorems for Walks",
+      "authors": [
+        "Joel Friedman",
+        "David Kohler"
+      ],
+      "published": "2019-11-13",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "1202.3269": {
+      "id": "1202.3269v3",
+      "title": "Measure Preserving Words are Primitive",
+      "authors": [
+        "Doron Puder",
+        "Ori Parzanchevski"
+      ],
+      "published": "2012-02-15",
+      "journal_ref": "J. Amer. Math. Soc. 28 (2015), 63-97",
+      "doi": "10.1090/S0894-0347-2014-00796-7"
+    },
+    "nlin/0211006": {
+      "id": "nlin/0211006v1",
+      "title": "Form Factor of a Quantum Graph in a Weak Magnetic Field",
+      "authors": [
+        "Taro Nagao",
+        "Keiji Saito"
+      ],
+      "published": "2002-11-05",
+      "journal_ref": "Phys. Lett. A311 (2003) 353",
+      "doi": "10.1016/S0375-9601(03)00496-1"
+    },
+    "2607.02356": {
+      "id": "2607.02356v2",
+      "title": "Mesoscopic Linear Statistics for Two Ensembles of Random Generalised Quantum Graphs",
+      "authors": [
+        "Anna Maltsev",
+        "Mohammed Osman"
+      ],
+      "published": "2026-07-02",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "nlin/0505055": {
+      "id": "nlin/0505055v3",
+      "title": "Spectral Form Factor for Chaotic Dynamics in a Weak Magnetic Field",
+      "authors": [
+        "Keiji Saito",
+        "Taro Nagao"
+      ],
+      "published": "2005-05-26",
+      "journal_ref": "Physics Letters A, vol. 352, 380 (2006)",
+      "doi": "10.1016/j.physleta.2005.12.027"
+    },
+    "2505.09573": {
+      "id": "2505.09573v2",
+      "title": "Experimental study of the distributions of off-diagonal scattering-matrix elements of quantum graphs with symplectic symmetry",
+      "authors": [
+        "Jiongning Che",
+        "Nils Gluth",
+        "Simon K\u00f6hnes",
+        "Thomas Guhr",
+        "Barbara Dietz"
+      ],
+      "published": "2025-05-14",
+      "journal_ref": "Physical Review E 112, 034208 (2025)",
+      "doi": "10.1103/qm3x-jvyw"
+    },
+    "nlin/0511011": {
+      "id": "nlin/0511011v1",
+      "title": "The spectral form factor for quantum graphs",
+      "authors": [
+        "Jens Bolte",
+        "Jonathan Harrison"
+      ],
+      "published": "2005-11-05",
+      "journal_ref": "G. Berkolaiko, R. Carlson, S. A. Fulling, and P. Kuchment (Editors) Quantum Graphs and Their Applications, Contemporary Mathematics, 415, AMS (2006) 51-64",
+      "doi": ""
+    },
+    "0707.2276": {
+      "id": "0707.2276v1",
+      "title": "Semiclassical Approach to Parametric Spectral Correlation with Spin 1/2",
+      "authors": [
+        "Taro Nagao",
+        "Keiji Saito"
+      ],
+      "published": "2007-07-16",
+      "journal_ref": "J. Phys. A: Math. Theor. 40 (2007) 12055",
+      "doi": "10.1088/1751-8113/40/40/004"
+    },
+    "2407.03235": {
+      "id": "2407.03235v1",
+      "title": "Programming universal unitary transformations on a general-purpose silicon photonics platform",
+      "authors": [
+        "Jose Roberto Rausell-Campo",
+        "Daniel P\u00e9rez",
+        " L\u00f3pez",
+        "Jos\u00e9 Capmany Francoy"
+      ],
+      "published": "2024-07-03",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "2610.36320": {
+      "id": "2610.36320v1",
+      "title": "Growing-time trace fluctuations and self-averaging form factors of Grover walks on random lifts",
+      "authors": [
+        "Nino Nagata",
+        "Ryoichi Suzuki"
+      ],
+      "published": "2026-10-26",
+      "journal_ref": "",
+      "doi": ""
+    }
+  },
+  "che2505_verbatim": [
+    "p1: quantum graphs with symplectic symmetry",
+    "p1: (S) matrix of open microwave networks with symplectic symmetry and a chaotic wave dynamics.",
+    "p1: applicable in the regimes of isolated and weakly over-",
+    "p1: tally with networks of microwave coaxial cables [60]. We",
+    "p1: rable lengths provide a suitable testbed for the theoret-",
+    "p1: symplectic one (GSE) for T invariant half-integer spin",
+    "p1: also for physical networks in the limit where the lengths",
+    "p2: of open quantum-chaotic systems with symplectic sym-",
+    "p2: elements of the S matrix for the symplectic case. In this",
+    "p2: quantum graphs with symplectic symmetry, referred to as",
+    "p2: symplectic graphs in the following. Then, in Sec. III we",
+    "p2: matrix of these symplectic graphs. We demonstrate that",
+    "p2: fact, that the two subgraphs that form the symplectic",
+    "p2: matrices, that resemble the symplectic graph. Finally, we",
+    "p2: GRAPHS WITH SYMPLECTIC SYMMETRY",
+    "p2: eling quantum graphs with symplectic symmetry, put for-",
+    "p2: GSE. The symplectic graphs are designed such that the",
+    "p2: tonian with this structure exhibits symplectic symmetry,",
+    "p2: plies with the condition that in a system with symplectic",
+    "p2: A scheme of the symplectic graph used for the numer-",
+    "p2: Corresponding bond lengths coincide, Lij = L\u00afi\u00afj.",
+    "p2: is constructed from coaxial microwave cables that are",
+    "p2: is induced by T-shaped circulators of opposite orientation",
+    "p2: described by an additional phase \u03c0/2, respectively \u2212\u03c0/2",
+    "p2: respectively, that have same lengths Li0\u00afj0 = Lj0\u00afi0. The",
+    "p2: with an additional phase of \u03c0 on one of the bonds, e.g.,",
+    "p2: symplectic graph were obtained by increasing the lengths",
+    "p2: with phase shifters by the same amount. The absorp-",
+    "p2: tion strength was changed by introducing 1 dB to 30 dB",
+    "p3: COFLEX126EA/11PC35/1PC35 coaxial-cables emitting",
+    "p3: ceiving it at an other one, b. The VNA measures rela-",
+    "p3: tive phases and ratios of the outgoing and incoming mi-",
+    "p3: plectic symmetry constructed from coaxial cables that are",
+    "p3: of the T-shaped circulators.",
+    "p3: The coaxial cables connect-"
+  ]
+}

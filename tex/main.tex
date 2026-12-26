@@ -1,0 +1,616 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calE}{\mathcal{E}}
+
+\title{Two Symmetry Crossovers, Prime-Tick Field Reversals, and Universal Second-Order Laws in the Wave Trace of Signed Metric Lifts}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove finite-size laws for the connected spectral form factor and squared parametric current response of signed random $N$-sheet lifts of fixed regular reflectionless metric graphs carrying symmetric conference vertex scatterers under magnetic flux (orthogonal to unitary) and $\mathrm{SU}(2)$ spin-orbit (orthogonal to symplectic) tuning. Uniformly in $\gamma \ge 0$ for $T^3/N \ll 1$, both observables follow cycle limits with half-width $\log 2 / n$ on mixing integer and incommensurate clocks. We isolate the exact first inverse-sheet coefficient $B_n^Y$ across all five excess-one topologies, prove $E_p = c_{\mathrm{lin}} p + c_{\mathrm{log}}\log p + O(1)$ for prime-tick spin extrema certified across all $44$ primes $5 \le p \le 199$, identify the critical scale $h_n = nN/5^n$ governing a three-regime reversal transition, prove exact double-lap centering cancellation, and derive universal second-order profiles across both parities with a unique simple spin crossing at $e^{x_*} + 3x_* = 9$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Quantum graphs provide an analytically tractable arena for the Bohigas--Giannoni--Schmit correspondence between chaotic classical dynamics and the Dyson threefold way, beginning with the periodic-orbit trace formula of Kottos and Smilansky~\cite{KottosSmilansky99}, the supersymmetric universality proof of Gnutzmann and Altland~\cite{GnutzmannAltland04}, and the recent survey by Berkolaiko and Gnutzmann~\cite{BerkolaikoGnutzmann26}. In periodic-orbit theory, the leading off-diagonal loop corrections to the orthogonal form factor were computed by Berkolaiko, Schanz, and Whitney~\cite{BerkolaikoSchanzWhitney02,BerkolaikoSchanzWhitney03}; spin-$1/2$ symplectic form factors were derived by Bolte and Harrison~\cite{BolteHarrison03,BolteHarrison06}; weak-magnetic-field crossovers were analyzed by Nagao and Saito~\cite{NagaoSaito03} and Saito and Nagao~\cite{SaitoNagao06}; and parametric spin-$1/2$ spectral correlations were evaluated semiclassically by Nagao and Saito~\cite{NagaoSaito07}. Random $N$-sheet lifts of fixed regular base graphs supply a deterministic-base, finite-degree ensemble whose word primitivity was established by Puder and Parzanchevski~\cite{PuderParzanchevski15}, whose walk asymptotic expansions were developed by Friedman and Kohler~\cite{FriedmanKohler19}, whose mesoscopic linear statistics were analyzed by Maltsev and Osman~\cite{MaltsevOsman26}, and whose Grover-walk trace fluctuations were studied by Nagata and Suzuki~\cite{NagataSuzuki26}. On the experimental side, coaxial microwave networks with symplectic symmetry~\cite{CheDietz25} and programmable silicon photonic meshes~\cite{RausellCampo24} offer concrete platforms for measuring coherent scattering return traces.
+
+Building on this semiclassical picture, we address four rigorous finite-size questions for non-equilateral metric lifts: (i)~obtaining uniform-in-coupling early-time estimates for both the connected wave-trace power and the parametric current response without assuming random phases or equilateral edges; (ii)~identifying the exact first inverse-sheet ($1/N$) coefficient across all excess-one branching topologies and testing whether finite-sheet sign crossovers persist at strong coupling; (iii)~resolving the fine-scale strong-field oscillations of the spin form factor along prime ticks and locating the competing exponential sheet scale $N \asymp 5^n/n$ at which first-order exceptional two-loop supports overturn the cycle slope; and (iv)~proving universality of the clock-normalized second-order crossover across both odd and even ticks on every mixing regular clock, including exact double-lap centering cancellation and the unique finite-sheet spin crossing.
+
+We resolve all four questions with self-contained proofs and certified numerical experiments. Section~\ref{sec:model} defines the signed reflectionless metric lift operator, the magnetic and $\mathrm{SU}(2)$ spin arms, and the wave-trace readout, and proves Theorem~\ref{thm:early} (uniform $O(T^3/N + e^{-cT})$ early-time crossover), Corollary~\ref{cor:mixing} (calibrated ramps and parameter-free sum rules on mixing integer clocks), Corollary~\ref{cor:incomm} (incommensurate metric clocks), and Proposition~\ref{prop:wronskian} (Wronskian spectral sensitivities, spacing-ratio stability, and uniform attenuation). Section~\ref{sec:sixport} introduces the reflectionless six-port $(1,1,2)$ bouquet, proves exact short-time powers (Proposition~\ref{prop:shorttime}) and the finite-size isolated avoided-crossing Schur-complement law for the compressed half-period operator $H = V^\dagger R V$ (Proposition~\ref{prop:avoided}), and proves Theorem~\ref{thm:firstcoeff} (exact decomposition of the first inverse-sheet coefficient $B_n^Y$ into five $O(n^2)$ terms). Section~\ref{sec:strong} proves the prime-tick cycle extrema law (Theorem~\ref{thm:prime}), the long-loop stationary cancellation and Pfaffian-quartic strong-field slope of $B_n(u)$ (Theorem~\ref{thm:strongslope}), and the three-regime critical-scale reversal phase diagram at $h_n = nN/5^n$ (Theorem~\ref{thm:critscale} and Corollary~\ref{cor:critbounds}). Section~\ref{sec:universal} proves exact double-lap centering cancellation on arbitrary regular clocks (Theorem~\ref{thm:doublelap}), universal clock-normalized second-order crossover profiles across both parities (Theorem~\ref{thm:universal}), the sharpened $O(n^5/N^2)$ remainder and unique spin sheet crossing at $e^{x_*} + 3x_* = 9$ (Theorem~\ref{thm:sharprem} and Corollary~\ref{cor:spincross}), and the exact rational $11$-tick open-junction component test (Proposition~\ref{prop:open11}). Section~\ref{sec:protocol} details microwave and photonic implementation budgets grounded in~\cite{CheDietz25,RausellCampo24} alongside a $9$-tick closed-network coherent probe test, and Section~\ref{sec:numerics} summarizes our independent $50$-digit ball-arithmetic, exact Bernstein, rational, and Monte Carlo certifications. Throughout, we establish wave-trace and conditional avoided-crossing laws; no microscopic Sine point-process limit or laboratory measurement is claimed.
+
+\section{Operator, wave trace, and uniform early-time crossovers}\label{sec:model}
+
+\phantomsection\label{def:base_params}Fix a finite connected undirected regular base graph of degree $d$ with branching factor $q = d - 1 > 1$ and $D$ directed ports. Loops carry two distinct ports and parallel edges are distinguished. Assign each base edge $e$ a deterministic length $1 \le l_e \le M$. To form a random $N$-sheet lift, draw independently for each oriented edge representative a uniform permutation of $\{1,\ldots,N\}$ matching tail sheets to head sheets, using the inverse permutation on reversal (with no conditioning on connectivity or simplicity). \phantomsection\label{def:gauge_arms}At each base vertex $v$, fix a real symmetric orthogonal $d\times d$ scattering matrix $S_v$ with zero diagonal and off-diagonal entries of magnitude $q^{-1/2}$, copied to every sheet. Up to the factor $q^{-1/2}$, such $S_v$ is a symmetric conference matrix; hence $d$ must satisfy $d \equiv 2 \pmod{4}$ with $d - 1$ a sum of two squares (so no such scatterer exists for $d = 3$ or $d = 4$, and the minimal admissible degree with $q > 1$ is $d = 6$, realized explicitly in~\eqref{eq:S6}).
+
+On each lifted edge interval $[0, l_e]$, consider the rank-$s$ Laplacian $-f''$ ($s = 1$ magnetic, $s = 2$ spin) in a parallel frame, with terminal values and outward derivatives mapped into the vertex frame by a unitary link transport $G_e$. Imposing $(I - S_v)f = 0$ and $(I + S_v)\partial_{\mathrm{out}} f = 0$ at every vertex yields a nonnegative self-adjoint operator on edgewise $H^2$ functions: integration by parts pairs orthogonal subspaces, quadratic forms equal $\int \|f'\|^2$, testing an adjoint vector against interior functions yields $L^2$ second derivatives, and prescribing endpoint values and derivatives independently by cubics forces both boundary conditions on the adjoint. At $k > 0$, incoming and outgoing plane-wave amplitudes satisfy $b = S_v a$.
+
+Independently per lifted edge, draw a fair reciprocal sign $\epsilon_e \in \{-1, +1\}$ and multiply the forward link by $\epsilon_e$ (taking the inverse on reversal). For tuning parameter $\gamma \ge 0$:
+\begin{itemize}
+\item \emph{Magnetic arm ($s=1$):} set $G_e = \epsilon_e e^{i\phi_e}$ with independent $\phi_e \sim \mathcal{N}(0, \gamma l_e / 2)$.
+\item \emph{Spin arm ($s=2$):} set $G_e = \epsilon_e(\cos\alpha_e\,I + i\sin\alpha_e\,u_e\cdot\sigma)$ with independent uniform unit vectors $u_e \in S^2$, Pauli matrices $\sigma = (\sigma_x, \sigma_y, \sigma_z)$, and $\cos 2\alpha_e = (3e^{-\gamma l_e} - 1)/2$ ($0 \le \alpha_e \le \pi/2$).
+\end{itemize}
+In the spin arm every link commutes with the antiunitary time-reversal operator $i\sigma_y$ composed with complex conjugation (squaring to $-I$), enforcing exact even Kramers multiplicity of every eigenspace. For the parametric response probe, left-multiply each signed forward link by $\exp(i t \sqrt{l_e} H_e)$ (reversing by inversion), where $H_e \in \{-1, +1\}$ is an independent fair sign ($s=1$) or $H_e = v_e\cdot\sigma$ with an independent uniform unit vector $v_e \in S^2$ ($s=2$), independent of the lift and static gauge; a dot denotes $\partial_t|_{t=0}$.
+
+Let $U(k)$ be the $sDN \times sDN$ bond propagation operator multiplying outgoing ports by $e^{ikl_e} G_e$ and scattering by $S_v$. Define the reduced trace series and unit-window wave trace for $T \ge 2$:
+\begin{equation}\label{eq:wave_trace}
+F(k) = \sum_{p \ge 1} \frac{\Tr U(k)^p}{s p} = \sum_{L > 0} c_L e^{ikL}, \qquad
+X_T = \sum_{T - 1 < L \le T} L c_L.
+\end{equation}
+\phantomsection\label{def:one_tick}For $\ImPart k > 0$, contraction ensures absolute convergence; reversal conjugates weights, so $c_L \in \R$. Letting $\nu$ count real secular roots of $\det(I - U(k)) = 0$ with multiplicity divided by $s$ and $\calL = \sum_{\mathrm{lifted}\;e} l_e$, expanding $F(k) = -s^{-1}\log\det(I - U(k))$ with $U' = i U \Lambda$ ($\Lambda$ the port-length diagonal) gives the distributional identity $\pi \nu = \calL\,dk + \lim_{y\downarrow 0} \ImPart F'(k+iy)\,dk$: off roots each eigenfactor $z/(1-z)$ has real part $-1/2$, while at a root of nullity $m$ Schur complementation of the invertible block leaves leading nullspace block $-i(k-k_0+iy)\Lambda_{\mathrm{null}}$ and singular imaginary part $\pi m/s$. Against Schwartz tests, smooth Fourier cutoffs above $p/2$ yield $L^1$ decay in $p$, recovering $X_T$ from compact frequency windows. When all base lengths $l_e$ are integers, subdividing each edge into unit ticks with transparent junctions produces the $sP \times sP$ unitary one-tick evolution matrix $W$ ($P = 2\calL = N P_0$, $P_0 = 2\sum_{e\;\mathrm{base}} l_e$) without changing cyclic words, so $X_n = \Tr(W^n)/s = \sum_j e^{-ink_j}/s$ for every integer $n \ge 1$.
+
+For directed rooted cyclically nonbacktracking base walks $w$ of $p$ edges and length $L \in (T-1, T]$, define $B_T(f) = \sum_w (L^2/p) q^{-p} f(L)$ and the crossover profiles
+\begin{equation}\label{eq:AJ_profiles}
+A(L) = \begin{cases} 1 + e^{-\gamma L}, & s=1, \\ (1 + 3e^{-\gamma L})/2, & s=2, \end{cases} \qquad
+J(L) = \begin{cases} 1 - e^{-\gamma L}, & s=1, \\ (1 - e^{-\gamma L})/2, & s=2. \end{cases}
+\end{equation}
+
+\begin{theorem}[Uniform early-time symmetry crossovers]\label{thm:early}
+Uniformly in $\gamma \ge 0$, for $T^3/N$ sufficiently small depending only on the fixed base and $M$,
+\begin{equation}\label{eq:early_bounds}
+\frac{\Var X_T}{T} = \frac{B_T(A)}{T} + O_{D,M}\!\big(T^3/N + e^{-cT}\big), \qquad
+\frac{\E \dot{X}_T^2}{T^2} = \frac{B_T(LJ)}{T^2} + O_{D,M}\!\big(T^3/N + e^{-cT}\big),
+\end{equation}
+with $c = \log(q)/(4M)$, where $LJ$ denotes $L \mapsto L J(L)$ and expectations average over lifts, signs, static links, and probes.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Embeddings.} For an abstract port-labelled support mapped locally injectively into the base with $v_i$ vertices above base vertex $i$ and $e_j$ edges over unoriented base edge $j$ (totals $v, e$), the expected number of injective realizations is $R = \prod_i (N)_{v_i} / \prod_j (N)_{e_j}$, where $(N)_b = N(N-1)\cdots(N-b+1)$ (dividing by port-preserving automorphism order for unrooted types). Because turns never immediately reverse and independent edge signs force even total use of every lifted edge in one- or two-trace expectations (including after probe differentiation), every contributing support has minimum degree $\ge 2$ and $v \le e \le T$. Assuming $2T \le N$ and setting $H_{\mathrm{emb}} = \exp(2T^2/N)$, $\delta = H_{\mathrm{emb}} - 1$, the bound $0 \le -\log(1-x) \le 2x$ on $[0, 1/2]$ yields $H_{\mathrm{emb}}^{-1} \le R N^{e-v} \le H_{\mathrm{emb}}$, and the same bracket holds for the ratio of the joint realization count of two disjoint ordered components to the product of their individual counts.
+
+\textbf{Step 2: Cycles.} A connected support with $e = v$ is a single cycle (allowing a loop or digon). Because each cycle has length $\ge 1$ and $(T-1, T]$ has width $1$, both walks in a pair must execute the same lap count $m \ge 1$. For $m = 1$, dividing the rooted directed base count by $2p$ counts each unoriented lifted cycle once; its two orientations combine into $2 L a \epsilon z$ with $a^2 = q^{-p}$ and $z = \cos\Phi$ ($s=1$) or $z = \frac{1}{2}\Tr G$ ($s=2$). For flux, $\Phi \sim \mathcal{N}(0, \gamma L/2)$ gives $\E\cos(2\Phi) = e^{-\gamma L}$, hence $2\E z^2 = A(L)$ and $2\E\dot{z}^2 = L J(L)$ by probe independence. For spin, writing a partial product as $zI + i b\cdot\sigma$ ($z^2 + |b|^2 = 1$), the Pauli product rule yields conditional update $\E[z_{\mathrm{new}}^2 \mid z] = \cos^2\alpha_e z^2 + \frac{1}{3}\sin^2\alpha_e(1-z^2)$, so $z^2 - \frac{1}{4}$ multiplies by $e^{-\gamma l_e}$ at every edge (forward or inverse), giving $\E z^2 = (1 + 3e^{-\gamma L})/4$; cyclically rotating each probe insertion to the front gives conditional variance $L(1-z^2)/3$, matching $LJ(L)$. Because starting one infinite nonbacktracking $1/q$-walk per directed port enters $(T-1, T]$ at most once with $L/p \le M$, we have $B_T(1) \le D M T$, so stripping the embedding factor $R$ costs at most $2\delta D M$.
+
+For repeated laps $m \ge 2$ on a cycle of length $L_0$ ($m L_0 \in (T-1, T]$), the wave weight is bounded by $2 L_0 q^{-mp/2}$ and its mean-square probe derivative by $4 L_0^2 q^{-mp} m^2 L_0$; dividing by $2p$ and normalizing gives $2M q^{-(m-1)p}$ times the prefix count, yielding total repeated-cycle error at most $E_{\mathrm{rep}} = 2 H_{\mathrm{emb}} D M \sum_{m=2}^{\lfloor T\rfloor} q^{-(T-1)/(2M)} = O_{D,M}(e^{-cT})$. Likewise, for single-trace means (only even laps survive), the grouped absolute cycle sum is bounded by $U_0 = H_{\mathrm{emb}} D M (1 + T q^{-(T-1)/(4M)})$.
+
+\textbf{Step 3: Summing itineraries on branching supports.} For a connected support of excess $h = e - v > 0$, suppressing degree-$2$ vertices leaves $b \le 2h$ branch vertices and $a = b + h \le 3h$ unoriented chains of edge counts $p_j$, lengths $L_j$, and internal magnitude $q^{-(p_j-1)/2}$. Replacing each chain's internal magnitude by a formal variable $x_j$ (retaining internal signs and unitary transport, with branch scattering matrices restricted to retained ports) yields a $2as \times 2as$ matrix $C(x)$ that is a contraction on $|x_j| \le 1$. Writing $\sum_{r \ge 1} \Tr C(x)^r / (sr) = \sum_{\mu \neq 0} f_\mu x^\mu$, Parseval's identity on the unit torus gives $\sum_\mu |f_\mu|^2 \le 4a^2 \sum_{r\ge 1} r^{-2} \le 8a^2$. To bound probe derivatives, vary one edge of chain $j$ (omitting $\sqrt{l_e}$) and partition $C$ at $x_j = 1$ into marked and complementary blocks $\left(\begin{smallmatrix} A & B \\ C_0 & E \end{smallmatrix}\right)$. The Schur return matrix $R_j = A + B(I-E)^{-1}C_0$ is contractive (feeding $(u, (I-E)^{-1}C_0 u)$ into $C$ preserves norm contraction) with right unitary factor giving $\|R_j'\| \le 1$; eliminating $I-E$ in the determinant shows the coefficient of $x_j^m$ in the log series is $\Tr(R_j^m)/(sm)$, whose derivative has modulus $\le 2$. Integrating over the other torus variables and summing over at most $T/L_j$ counts and $\sum_{e\in j} l_e = L_j$ yields $\sum_{\mu\cdot L \le T} \E_{\mathrm{probe}}|\dot{f}_\mu|^2 \le 4a T$. Fixing total chain counts $2m_j$ ($m_j \ge 1$) and applying Cauchy--Schwarz across all splits $\mu + \nu = 2m$ gives a common normalized pair bound (and unnormalized single-mean bound) of $8 a^2 T \prod_j q^{-(p_j-1)m_j}$.
+
+\textbf{Step 4: Counting supports and centering.} For fixed $h, b$, choosing branch degrees ($\le d^b$) and pairing incidences ($\le (2a)^a$) overcounts abstract kernels; projecting each oriented chain of $p$ edges costs $\le D q^{p-1}$ paths, leaving $q^{-(p-1)(m-1)}$ per chain. Reserving the last chain for the length window $\sum_j m_j L_j \in (T-1, T]$ (at most one $m$ for $p=1$, and along each infinite nonbacktracking $1/q$-weighted ray at most one $p$ per $m$ for $p \ge 2$) costs at most $K_{\mathrm{cnt}} = 1 + (1 - 1/q)^{-1}$. Weighting the remaining $a-1$ chains by $e^{-\lambda p m}$ with $\lambda = a/T \le 1$ gives $\sum_{p,m\ge 1} q^{-(p-1)(m-1)} e^{-\lambda pm} \le K_{\mathrm{cnt}}/\lambda$ and removes the weights at factor $e^a$. Hence the summed connected remainder and grouped positive-excess mean are both bounded by
+\[
+U_1 = 8 H_{\mathrm{emb}} \sum_{h=1}^{\lfloor T\rfloor} N^{-h} \sum_{\substack{1 \le b \le 2h \\ a = b+h \le T}} a^3 d^b \big(2 D K_{\mathrm{cnt}} e T\big)^a = O_{D,M}(T^3/N)
+\]
+for $(2 D K_{\mathrm{cnt}} e)^3 d^2 T^3 / N \le 1/2$. For disconnected pairs, conditional centering annihilates the probe expectation, while for $\Var X_T$ subtracting $(\E X_T)^2$ leaves at most $\delta(U_0 + U_1)^2/T$ by Step~1. Combining $2\delta D M + E_{\mathrm{rep}} + U_1 + \delta(U_0 + U_1)^2/T$ proves~\eqref{eq:early_bounds}.
+\end{proof}
+
+\begin{corollary}[Calibrated mixing ramps and parameter-free sum rules]\label{cor:mixing}
+For integer base lengths, let $Q$ be the $P_0 \times P_0$ doubly stochastic classical one-tick transition matrix on subdivided base ports (advancing deterministically inside links and choosing each nonreverse turn with probability $1/q$). Then $B_n(1) = n\Tr(Q^n)$. If $Q^r$ is entrywise positive for some $r \ge 1$ with $\eta_Q = P_0 \min Q^r > 0$, then $|\Tr(Q^n) - 1| \le (P_0 - 1)(1 - \eta_Q)^{\lfloor n/r\rfloor}$, so the normalized observables approach $A(n)$ and $J(n)$ uniformly in $\gamma$, with calibrated crossover half-width $\gamma_{1/2} = \log 2 / n$ and parameter-free sum rules $K_n + J_n = 2\Tr(Q^n) + O_{D,M}(n^3/N + e^{-cn})$ (magnetic) and $K_n + 3J_n = 2\Tr(Q^n) + O_{D,M}(n^3/N + e^{-cn})$ (spin).
+\end{corollary}
+
+\begin{proof}
+Subdividing base edges preserves primitive cyclic words and repeat divisors, giving $\Tr(Q^n)/n = \sum_w q^{-p}/p$, so $B_n(1) = n\Tr(Q^n)$. Writing $Q^r = \eta_Q J_{\mathrm{unif}} + (1 - \eta_Q) R_Q$ with $J_{\mathrm{unif}}$ uniform averaging and $R_Q$ doubly stochastic contracts zero-sum vectors by $1 - \eta_Q$, giving the trace bound; the sum rules follow directly from $A(n) + J(n) = 2$ ($s=1$) and $A(n) + 3J(n) = 2$ ($s=2$).
+\end{proof}
+
+\begin{corollary}[Incommensurate metric clocks]\label{cor:incomm}
+Let $P_b$ be the $D\times D$ nonbacktracking base-edge transition matrix ($1/q$ per nonreverse turn). Assume $P_b$ is irreducible and no positive real number divides all allowed closed-path lengths into integers. Then $B_T(1)/T \to 1$ as $T \to \infty$, so the two expressions in~\eqref{eq:early_bounds} equal $A(T) + o(1)$ and $J(T) + o(1)$ uniformly in $\gamma$ whenever $T^3/N \to 0$.
+\end{corollary}
+
+\begin{proof}
+Put $D_l = \diag(l_e)$ and define the positive measure $\mu = \sum_{p\ge 1} \sum_{|w|=p} (L/p) q^{-p} \delta_L$ on $(0,\infty)$, which has uniform unit-interval mass $\le D M$. Cyclic rotation replaces $L/p$ by the first edge length, yielding for $\RePart z > 0$ the Laplace transform $\int e^{-zx}\,d\mu(x) = \Tr[D_l K(z)(I - K(z))^{-1}]$ where $K(z) = e^{-z D_l} P_b$. If $K(it)v = v$ for $t \in \R$, comparing coordinates of maximal modulus and using irreducibility forces every successor to have equal modulus and phase $e^{it l_e}$, so every closed path satisfies $tL \in 2\pi\Z$; incommensurability excludes all $t \neq 0$. At $z = 0$, double stochasticity splits constants $u$ from $u^\perp$ where $I - P_b$ is invertible; eliminating $u^\perp$ gives simple pole residue $uu^*/(u^* D_l u)$, hence residue $1$ in the trace. Thus $H_L(z) = \int e^{-zx}\,d(\mu - dx)$ extends analytically across $i\R$. For every Schwartz test $f$ with compactly supported smooth Fourier transform $\hat{f}$, inserting $e^{-\varepsilon x}$, applying Fourier inversion, letting $\varepsilon \downarrow 0$, and integrating by parts gives $\int f(x-T)\,d(\mu - dx) = (2\pi)^{-1}\int e^{-itT}\hat{f}(t)H_L(-it)\,dt \to 0$. Smooth frequency cutoffs extend this to all $C_c^\infty$ functions via $o(1)/(1+x^2)$ spatial decay against the uniform local mass of $\mu - dx$, and sandwiching $\one_{(-1,0]}$ between smooth bumps yields $\mu((T-1, T]) \to 1$. Weighting by $L/T \in (1-1/T, 1]$ and noting $\max_\gamma |e^{-\gamma L} - e^{-\gamma T}| \le (e(T-1))^{-1}$ proves the corollary.
+\end{proof}
+
+\begin{proposition}[Wronskian current sensitivity, spacing ratios, and uniform attenuation]\label{prop:wronskian}
+On a normalized eigenfunction $f_e(x) = a_e e^{ikx} + b_e e^{ik(l_e-x)}$ ($k > 0$) belonging to a simple eigenvalue (magnetic arm) or an isolated Kramers pair (spin arm), perturbed on forward edges by $G_e \exp(i t h_e H_e)$ where each $H_e$ is Hermitian with $\|H_e\| \le 1$ (and traceless, $\Tr H_e = 0$, in the spin arm so that $\exp(i t h_e H_e) \in \mathrm{SU}(2)$ preserves Kramers degeneracy and both partners share the same $\dot{k}$), define the edge current $j_e(H) = (f_e^\dagger H f_e' - (f_e')^\dagger H f_e)/(2i) = k(a_e^\dagger H a_e - b_e^\dagger H b_e)$ and edge weight $w_e = l_e(\|a_e\|^2 + \|b_e\|^2)$. Then $\sum_e w_e = 1$, $\dot{k} = -\sum_e h_e j_e(H_e)/k$, and for the centered probes ($h_e = \sqrt{l_e}$), $\Var_{\mathrm{probe}}\dot{k} \le \sum_e w_e^2/l_e \le 1$ ($1/3$ for spin). For ordered reduced spacings $g_i = k_{i+1} - k_i$, if every matched level has error $\le \varepsilon$ and $b = \max(g_i, g_{i+1}) > 2\varepsilon$, the ratio $r_i = \min(g_i, g_{i+1})/\max(g_i, g_{i+1})$ changes by at most $4\varepsilon/b$. Under uniform amplitude attenuation $e^{-\kappa l_e}$, secular poles shift by $-i\kappa$, lattice power and probe power retain fraction $e^{-2\kappa n}$, and retaining fraction $1 - p_0$ requires $\kappa \le -\log(1 - p_0)/(2n)$.
+\end{proposition}
+
+\begin{proof}
+Integration by parts gives $\|f'\|^2 = k^2\|f\|^2$, canceling cross terms in $w_e$ and giving $\sum_e w_e = 1$. Differentiating $(I - U(k, t))v = 0$ against $v^\dagger$ cancels eigenvector derivatives by unitarity and leaves $i\sum_e w_e \dot{k} + i\sum_e h_e j_e(H_e)/k = 0$ (at an isolated Kramers pair in the spin arm, $\Tr H_e = 0$ keeps the perturbed operator symplectic for all $t$, so the twofold degeneracy persists and Schur reduction yields a scalar multiple of the identity with identical slopes $\dot{k}$). Bounding $|j_e|/k \le w_e/l_e$ (since $\|H_e\| \le 1$, and averaging isotropically over $S^2$ for the $1/3$ spin factor) gives the variance bound. Each gap moves by $\le 2\varepsilon$, so $|r_i' - r_i| \le (2\varepsilon + 2\varepsilon r_i')/b \le 4\varepsilon/b$. Replacing $k \mapsto k + i\kappa$ multiplies length-$L$ wave coefficients by $e^{-\kappa L}$, giving $e^{-2\kappa n}$ power retention.
+\end{proof}
+
+\section{Six-port realization, exact short-time powers, and first sheet correction}\label{sec:sixport}
+
+Specialize now to the reflectionless six-port bouquet with loop pairs $(0,1), (2,3), (4,5)$, integer delays $(l_0, l_1, l_2) = (1, 1, 2)$ ($P_0 = 8$, $P = 8N$, $q = 5$), and real symmetric orthogonal scattering matrix $S = S_{\mathrm{sign}}/\sqrt{5}$, where
+\begin{equation}\label{eq:S6}
+S_{\mathrm{sign}} = \begin{pmatrix}
+0 & 1 & 1 & 1 & 1 & 1 \\
+1 & 0 & 1 & -1 & -1 & 1 \\
+1 & 1 & 0 & 1 & -1 & -1 \\
+1 & -1 & 1 & 0 & 1 & -1 \\
+1 & -1 & -1 & 1 & 0 & 1 \\
+1 & 1 & -1 & -1 & 1 & 0
+\end{pmatrix}.
+\end{equation}
+Subdividing the delay-$2$ edge via interior swap ports $(6, 7)$ yields the $8\times 8$ classical clock matrix $Q$; exact integer multiplication confirms $\min (5Q)^{12} = 30{,}507{,}100 > 0$, certifying exponential mixing in Corollary~\ref{cor:mixing}.
+
+\begin{proposition}[Exact short-time powers on the six-port bouquet]\label{prop:shorttime}
+For $N \ge 2$ and $u = e^{-\gamma}$, set $(C_{\mathrm{mix}}, D_2) = (u, (1 + u^4)/2)$ (magnetic) and $(c^4 - (1-c^2)^2/3, (2c^2-1)^2)$ with $c^2 = (1+3u)/4$ (spin). Then
+\begin{equation}\label{eq:exact_short}
+\Var X_1 = \frac{4}{5} A(1), \qquad
+\Var X_2 = \frac{64}{25} A(2) + \frac{8}{25} D_2 - \frac{32}{25 N} C_{\mathrm{mix}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At tick $1$, only fixed points of the two short-loop permutations contribute (each of expected count $1$), giving $2\cdot(4/5)\cdot A(1)/2$. At tick $2$, long-loop fixed points give $8A(2)/5$; of the $12$ rooted nonbacktracking short pairs, $4$ repeat the same color (embedding factor $1$) and $8$ switch color (factor $1 - 1/N$), yielding $(24 - 16/N)A(2)/25$. Two distinct short loops at the same vertex occur with expected count $1/N$ and combined amplitude $4\epsilon_1\epsilon_2(z_{12} - z_{1\bar{2}})/5$ (opposite turn signs in~\eqref{eq:S6}), restoring $16 A(2)/(25N)$ from the diagonal squares and contributing $-32 C_{\mathrm{mix}}/(25N)$ from the mixed expectation. Finally, double laps on a fixed short loop contribute $2z_{11}/5$ (no sign), with squared mark $D_2$; because a uniform permutation has fixed-point mean $1$ and second factorial moment $1$ (and independent colors cancel in covariance), summing both short colors adds $8D_2/25$.
+\end{proof}
+
+\begin{proposition}[Compressed half-period operator and isolated avoided-crossing law]\label{prop:avoided}
+Write $W = S_* R$, where $S_*$ combines all vertex scatterers and interior swaps and $R$ is the link-swap involution, both Hermitian involutions of equal positive and negative ranks. Choose a real isometry $V$ onto the $+1$-eigenspace of $S_*$ (tensored with $I_s$). Then $H = V^\dagger R V$ satisfies $\spec(W) = \{e^{\pm i\arccos x} : x \in \spec(H)\}$ (counting multiplicity). Freeze a zero-field lift and signs, write each gauged link tick as $\epsilon_e e^{i B_e}$ ($B_e = \phi_e$ or $\alpha_e u_e\cdot\sigma$), and set $a_{\max} = \max_e \|B_e\|$. Let $x_1 \le x_2$ be consecutive eigenvalues of the scalar $H(0)$ isolated from all other eigenvalues by distance $g > 4 a_{\max}$. With unperturbed port vectors $p_i = V v_i$, define $b_e = \epsilon_e[p_1(\mathrm{head})p_2(\mathrm{tail}) - p_1(\mathrm{tail})p_2(\mathrm{head})]$, $Z = \sum_e b_e B_e$, and $E_{\mathrm{ac}} = a_{\max}^2/2 + a_{\max}^2/(g - 2 a_{\max})$. Then the two ordered perturbed eigenvalues in this cluster satisfy
+\begin{equation}\label{eq:avoided_cert}
+\big|x_\pm - \hat{x}_\pm\big| \le E_{\mathrm{ac}}, \qquad
+\hat{x}_\pm = \tfrac{1}{2}(x_1 + x_2) \pm \sqrt{\tfrac{1}{4}(x_2 - x_1)^2 + \|Z\|^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a unit eigenvector $v$ of $H$ with eigenvalue $x \in (-1, 1)$, $R V v = x V v + \sqrt{1-x^2}\,w$ with $w$ in the $-1$-eigenspace of $S_*$; applying $R^2 = I$ produces a $2\times 2$ block with eigenvalues $e^{\pm i\arccos x}$, while $x = \pm 1$ leaves the invariant negative complement supplying matching endpoint phases. Under perturbation, $\|R(B) - R(0)\| \le a_{\max}$ and removing the linear term leaves error $\le a_{\max}^2/2$, preserved by compression $H = V^\dagger R V$. In the real pair basis $(v_1, v_2)$, the linear cluster block has zero diagonal and off-diagonal $\pm i Z$, yielding eigenvalues $\hat{x}_\pm$ (since $Z^2 = \|Z\|^2 I$ in both arms). By Weyl's inequality, cluster eigenvalues move by at most $a_{\max}$, keeping the complementary block $D'$ at distance $\ge g - 2a_{\max}$ throughout $[x_1 - a_{\max}, x_2 + a_{\max}]$. Schur complementation $A' - B'(D' - y)^{-1}(B')^\dagger$ differs from the linear cluster matrix by at most $E_{\mathrm{ac}}$ and has nonincreasing ordered eigenvalues in $y$, forcing unique ordered intersections within $E_{\mathrm{ac}}$ of $\hat{x}_\pm$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ramps_and_irrational_clock.pdf}
+\caption{Early-time symmetry crossovers and metric clocks (Theorem~\ref{thm:early}, Corollaries~\ref{cor:mixing}--\ref{cor:incomm}). (a)~Connected power $K_{6:12}(\gamma)$ comparing exact rational cycle polynomials against independent compressed-spectrum Monte Carlo lifts ($N = 10, 25, 50$ sheets; jackknife $1\sigma$ error bars). (b)~Base clock factor $B_T(1)/T \to 1$ for the incommensurate metric bouquet $(1, \sqrt{2}, 2)$ through $T = 512$ versus the exponentially mixing integer clock $(1, 1, 2)$.}
+\label{fig:ramps_clock}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_avoided_crossing_and_spacings.pdf}
+\caption{Level-spacing crossover and isolated avoided-crossing certificate (Propositions~\ref{prop:wronskian} and~\ref{prop:avoided}). (a)~Mean reduced spacing ratio $\bar{r}$ (central $80\%$ of $4N$ levels) across scaled coupling $N\gamma$ transitioning from GOE ($0.5307$) toward GUE ($0.5996$) and GSE ($0.6744$). (b)~Exact $10$-sheet isolated-pair error $|x_\pm - \hat{x}_\pm|$ versus the Schur-complement certificate $E_{\mathrm{ac}}$ across $\gamma \in [10^{-7}, 10^{-5}]$ for both arms.}
+\label{fig:spacings_ac}
+\end{figure}
+
+We now extract the exact $1/N$ coefficient on general integer clocks. Write $K_n = \Var X_n / n$ and $J_n = \E\dot{X}_n^2 / n^2$, and for any support $C$ with vertex/edge counts $(v_i, e_j)$ set $d(C) = \sum_j \binom{e_j}{2} - \sum_i \binom{v_i}{2}$ and $d(C,D) = \sum_j e_j(C)e_j(D) - \sum_i v_i(C)v_i(D)$. Let $P_C$ denote the expected ordered word-pair weight (divided by $n$ for $K_n$ or $n^2$ for $J_n$) with combined support $C$, stripped of its embedding factor and divided by automorphism order.
+
+\begin{theorem}[First inverse-sheet coefficient]\label{thm:firstcoeff}
+On every fixed regular integer clock of Theorem~\ref{thm:early}, for $Y \in \{K, J\}$, both arms, and $n \ge 2$, uniformly in $\gamma \ge 0$ for $n^3/N$ sufficiently small,
+\begin{equation}\label{eq:first_coeff_decomp}
+Y_n = Y_{0,n} + N^{-1} B_n^Y + O_{D,M}(n^6/N^2), \qquad
+B_n^Y = Y_{\mathrm{emb}} + Y_{\mathrm{eight}} + Y_{\mathrm{theta}} + Y_{\mathrm{bar}} + Y_{\mathrm{dis}},
+\end{equation}
+where $Y_{0,n} = \sum_{C\;\mathrm{cycle}} P_C$, $Y_{\mathrm{emb}} = \sum_{C\;\mathrm{cycle}} d(C) P_C$ (all laps), $Y_{\mathrm{eight}}, Y_{\mathrm{theta}}, Y_{\mathrm{bar}}$ sum $P_C$ over the three excess-$1$ topologies (two loops at one vertex, three parallel chains, and two loops joined by a bridge), $Y_{\mathrm{dis}} = n^{-1}\sum_{C,D\;\mathrm{cycles}} d(C,D)\E x_C \E x_D$ for $K_n$ ($0$ for $J_n$), and each of the five terms is $O_{D,M}(n^2)$. On the six-port bouquet, every term is a rational-coefficient polynomial in $u = e^{-\gamma}$.
+\end{theorem}
+
+\begin{proof}
+Expanding $\log(R N^{e-v})$ using $|\log(1-y)+y| \le y^2$ on $[0, 1/2]$ gives $R N^{e-v} = 1 + d(C)/N + O(n^4/N^2)$ and joint-minus-product factor $d(C,D)/N + O(n^4/N^2)$ on two components. Connected supports of excess $h \ge 2$ contribute $O(n^6/N^2)$ from $U_1$ in Theorem~\ref{thm:early}, dropping the factorial correction on excess-$1$ supports costs $O(n^5/N^2)$, and disconnected pairs involving positive excess cost $O(n^4/N^2)$, yielding~\eqref{eq:first_coeff_decomp}. Summing degree minus two classifies excess-$1$ kernels into figure-eight ($1$ four-valent vertex), theta ($2$ trivalent vertices with $3$ parallel chains), and barbell ($2$ trivalent vertices with $1$ bridge and $2$ loops).
+
+For the sharper $O(n^2)$ bound, figure-eight ($a=2$) is already $O(n^2)$ by Step~4 of Theorem~\ref{thm:early}. At two trivalent vertices, the all-twice case ($m_1 = m_2 = m_3 = 1$) is impossible: on the theta kernel, closed walks use an even number of chains oddly, forcing one walk to use the third chain twice (changing length by $\ge 2$); on the barbell, any bridge-crossing walk traverses both loops and crosses the bridge twice while the partner stays on one loop (strictly shorter by $\ge 4$). Hence some chain has $m_j \ge 2$. Because a zero-diagonal symmetric orthogonal matrix has zero trace, $d$ is even; at $d=4$, making the first off-diagonal row positive forces opposite signs on all three triangle edges, impossible. Thus $d \ge 6$ and $q \ge 5$, so every trivalent scattering block has norm $\le r = 2/\sqrt{q} < 1$. Rescaling the compressed contraction by $1/r$ restores $r^{2\sum m_j}$: summing one repeated chain freely costs $\sum_{m\ge 2} r^{2m}/(1-q^{1-m}) < \infty$, reserving a second chain for the tick sum, and summing the third at cost $O(n)$ gives $O(n^2)$. On the six-port bouquet, writing $t_U = \frac{1}{2}\Tr U$ for $U \in \mathrm{SU}(2)$ and setting $(x, y, z) = (t_A, t_B, t_{AB^{-1}})$ for any two chain transports $A, B \in \mathrm{SU}(2)$, reducing trace words in $(I, A, B, AB)$ via $U^{-1} = 2t_U I - U$, $BA = 2yA + 2xB - 2zI - AB$, and $ABA = 2(2xy-z)A + B - 2yI$ expresses every expectation as a polynomial in $u = e^{-\gamma}$ with rational coefficients.
+\end{proof}
+
+\section{Prime-tick spin reversals and the critical sheet scale}\label{sec:strong}
+
+On the six-port bouquet, the cycle spin power $K_{0,n}(u)$ is no longer monotone at large prime ticks: repeated laps on the two short loops interfere at exponential amplitude $5^{-n}$ against the one-lap ramp, producing a linearly growing number of strong-field extrema.
+
+\begin{theorem}[Prime-tick cycle spin extrema law]\label{thm:prime}
+Let $p \ge 5$ run over prime ticks on the six-port $(1,1,2)$ bouquet, and let $E_p$ count the distinct strict interior extrema of the cycle spin power $K_{0,p}(u)$ on $u \in (0, 1)$. Setting $\theta(u) = \arccos(\frac{1}{2}\sqrt{1+3u})$ and $a(u) = -\theta'(u) = \frac{\sqrt{3}}{2\sqrt{(1+3u)(1-u)}}$,
+\begin{equation}\label{eq:prime_extrema}
+E_p = c_{\mathrm{lin}}\,p + c_{\mathrm{log}}\log p + O(1),
+\end{equation}
+where $c_{\mathrm{lin}} = \frac{2}{\pi}\big(\frac{\pi}{3} - \theta(1/5)\big) = 0.1025724498\ldots$ and $c_{\mathrm{log}} = -\frac{2a(1/5)}{5\pi} = -0.0974621002\ldots$.
+\end{theorem}
+
+\begin{proof}
+At any prime tick $p \ge 5$, the only proper divisor of $p$ is $1$, realized solely by the two length-$1$ loops ($2$ unoriented cycles of $1$ edge each). Each $p$-fold base loop word $A^{\pm p}, B^{\pm p}$ lifts either as a single primitive $p$-cycle of the lift permutation (already counted with weight $1$ in expectation inside $\tau_p = \Tr(Q^p) = 1 + O(\rho^p)$) or as $p$ repeated laps over a fixed sheet (adding the repeated-lap contribution $\frac{8}{p 5^p}\cos^2(p\theta(u))$), yielding the exact decomposition $K_{0,p}(u) = \frac{\tau_p}{2}(1 + 3u^p) + \frac{8}{p 5^p}\cos^2(p\theta(u))$. Differentiating with respect to $u$ yields
+\[
+K_{0,p}'(u) = \frac{3}{2} p \tau_p u^{p-1} + \frac{8 a(u)}{5^p}\sin(2p\theta(u)).
+\]
+Define the balancing threshold $u_p$ by $\frac{3}{2} p \tau_p u_p^{p-1} = 8 a(1/5) 5^{-p}$; taking logarithms gives $u_p = \frac{1}{5} - \frac{\log p}{5p} + O(p^{-1})$. For $u > u_p + C/p$, the monotone ramp dominates $|8a(u)\sin(2p\theta(u))|\,5^{-p}$ strictly (noting that $a(u)\sin(2p\theta(u))$ remains $O(p)$ as $u \uparrow 1$ since $\theta(u) \sim \frac{1}{2}\sqrt{3(1-u)}$), excluding zeros. For $u < u_p - C/p$, the ramp is arbitrarily small together with its scaled derivative relative to $8a(u)5^{-p}$, so each half-period of $2p\theta(u)$ on $[\theta(u_p - C/p), \pi/3]$ contributes exactly one simple sign-changing root of $\sin(2p\theta(u))$. In the transition window $[u_p - C/p, u_p + C/p]$, rescaling $s = p(u - u_p)$ sends $5^p K_{0,p}'(u)$ in $C^2$ to $8a(1/5)\sin(\alpha_p - 2a(1/5)s) + 8a(1/5) e^{5s}$; at any zero the sine is negative so the second derivative is strictly positive, bounding the transition root count by $O(1)$ by compactness and Rolle's theorem. Expanding $\frac{2p}{\pi}(\pi/3 - \theta(u_p)) = \frac{2}{\pi}(\pi/3 - \theta(1/5))p - \frac{2a(1/5)}{5\pi}\log p + O(1)$ proves~\eqref{eq:prime_extrema}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_exact_first_order_and_prime_extrema.pdf}
+\caption{Exact $6$--$12$ cycle polynomials and certified prime-tick spin extrema (Theorems~\ref{thm:firstcoeff} and~\ref{thm:prime}). (a)~Exact rational cycle polynomials $K_{0,6:12}(u)$ and $J_{0,6:12}(u)$ across $u = e^{-\gamma} \in [0, 1]$. (b)~Exact integer Bernstein de Casteljau root counts $E_p$ across all $44$ primes $5 \le p \le 199$ compared with $c_{\mathrm{lin}} p + c_{\mathrm{log}}\log p$ (residuals strictly within $[-0.846, +1.428]$).}
+\label{fig:exact_primes}
+\end{figure}
+
+At finite sheet count $N$, the first inverse-sheet coefficient $B_n(u) = B_n^K(u)$ develops a competing oscillation whose phase $\phi(u) = \arccos(2c/\sqrt{5})$ comes from the exceptional support of two length-$1$ loops at one vertex after exact stationary cancellation of all long-loop terms.
+
+\begin{theorem}[Long-loop cancellation and strong-field first-order slope]\label{thm:strongslope}
+Let $n \to \infty$ through odd primes on the six-port bouquet. On every fixed $0 \le u \le r < 1$, set $c = \frac{1}{2}\sqrt{1+3u}$, $s_0^2 = 1 - c^2$, $\phi(u) = \arccos(2c/\sqrt{5})$, $z = e^{i\phi}$, and
+\begin{equation}\label{eq:beta_def}
+\beta(u) = -\frac{4 s_0^2 z}{5(z - \bar{z})(z^2 + 1/5)}.
+\end{equation}
+Then $\RePart\beta > 0$, and there exist field-independent constants $D_n$ (equal to $n/32$ by Theorem~\ref{thm:universal}) such that
+\begin{equation}\label{eq:strong_Bn}
+B_n(u) = D_n + \frac{1}{4n^2}\left(\frac{1}{\RePart\beta} + \RePart\frac{e^{2in\phi}}{\beta}\right) + O_r(n^{-3}),
+\end{equation}
+with $j$-th derivative error $O_r(n^{j-3})$ for $j = 1, 2, 3$. In particular, with $\phi_0 = \arccos(1/\sqrt{5})$,
+\begin{equation}\label{eq:endpoint_slope}
+B_n'(0) = \frac{4\sin(2n\phi_0) - 3\cos(2n\phi_0)}{5n} + O(n^{-2}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Polynomial derivative control and exclusion of repeated supports.} By Theorem~\ref{thm:firstcoeff}, $B_n(u)$ and every fixed-support sub-sum are polynomials of degree $\le n$ in $u$. For any polynomial $P$ of degree $\le n$ bounded by $M$ on $[0, r]$, mapping $[0, r]$ to $[-1, 1]$ and applying the maximum modulus principle to $w^n P((w+w^{-1})/2)$ on $|w| \le 1$ gives $|P(x)| \le M\exp(C n \sqrt{h})$ within distance $h$ of the segment; Cauchy's integral on radius $n^{-2}$ bounds $\|P^{(j)}\|_{[0,r]} \le C_{j,r} n^{2j} M$, so exponentially small uniform errors survive any fixed number of derivatives.
+
+Call a chain repeated if its combined multiplicity $2m_j$ has $m_j \ge 2$, and free if $m_j = 1$. Any branching support whose repeated chains cost $\ge \delta n$ ticks ($\delta > 0$) is exponentially small, except for the four-port figure-eight supports consisting of two individual links: for trivalent kernels this follows from the factor $(4/5)^{\sum m_j}\prod_j 5^{-(p_j-1)(m_j-1)}$ in Theorem~\ref{thm:firstcoeff}; for a four-port kernel with at least one chain of $\ge 2$ edges, keeping attenuation $5^{-(p_j-1)/8}$ inside the contraction gives uniform norm $< 1$ on the square (since a two-port submatrix of $S$ has norm $1/\sqrt{5} < 1$), yielding geometric decay $C\rho^{2\sum m_j}\prod_j 5^{-(p_j-1)(3m_j/4-1)}$ (or leaving fixed attenuation $5^{-1/8}$ on a multi-edge free chain).
+
+\textbf{Step 2: Exact stationary cancellation of long-loop terms.} Excluding the individual-link pairs temporarily, assume repeated cost $< n/4$, so at least one chain is free. On the theta kernel, a walk missing a free chain must alternate around the other two chains, forcing its length to divide the prime $n$ and hence coincide with $n$ (impossible for the partner by parity), so each free chain occurs once per walk and the two walks coincide; replacing a free chain's second moment $I_4/4 + u^a\diag(3,-1,-1,-1)/4$ by its isotropic part $I_4/4$ leaves a field-independent constant plus $O(r^{n/4})$. On the barbell and figure-eight kernels, a walk missing a free loop similarly fails parity or costs $\ge n/2$, so any free loop $A$ is traversed once by each walk, while the partner loop $B$ ($p$ edges, length $L$) is traversed $k \ge 1$ times with one outward and return crossing of the bridge ($b$ ticks, $b=0$ on figure-eight). The field-dependent part from isotropic contraction of $A$ (length $a = n - kL - 2b$) is $\frac{n}{2} 5^{-kp} H_k(B) 5^{-p_A - 2p_{\mathrm{bridge}}}\sigma$, where $H_k(B) = 2\E T_k(t(B))^2 - 1$ and $\sigma$ is the turn-sign product ($1$ on a bridge; $s_{ic}s_{id}s_{jc}s_{jd}$ at one junction). By Corollary~\ref{cor:mixing}, summing $5^{-p_A}$ at fixed endpoints gives $s_* + O(\rho^a)$ ($s_* = 1/40$). By column orthogonality of $S_{\mathrm{sign}}$, the four signs $s_{ic}s_{id}$ away from $c, d$ sum to zero, so their ordered distinct product sum is $-4$, giving stationary one-junction mass $-4/40$. On the bridge, $20$ ordered port choices at the first end and $4$ avoiding $c, d$ at the second give unrestricted stationary mass $(20/40)\cdot 4\sum_{r\ge 1} 5^{r-1-2r} = +4/40$. The two stationary sums cancel identically, and the truncation/tail errors for $kL + 2b \ge n/4$ decay exponentially in $n$.
+
+\textbf{Step 3: Exceptional two-short-link pair and Pfaffian quartic.} Three individual-link pairs remain. By swapping port order and signs on the long pair, every restricted scattering matrix has diagonal blocks $J/\sqrt{5}$ ($J$ the $2\times 2$ swap) and off-diagonal blocks $\frac{1}{\sqrt{5}}\left(\begin{smallmatrix} 1 & 1 \\ 1 & -1 \end{smallmatrix}\right)$, splitting into equal-port block $H_4 = \frac{1}{\sqrt{5}}\left(\begin{smallmatrix} 1 & 2 \\ 2 & -1 \end{smallmatrix}\right)$ (unitary) and opposite-port block $G_4 = \frac{1}{\sqrt{5}}\left(\begin{smallmatrix} -1 & 0 \\ 0 & 1 \end{smallmatrix}\right)$ (strictly contractive). A unit-modulus eigenvalue $\lambda$ must satisfy $v = H_4 \lambda^{-l_1} R_1 v = H_4 \lambda^{-l_2} R_2 v$. For unequal delays $(1, 2)$, writing $v = (x, y)$ gives $U_2 U_1^\dagger$ with eigenvalues $\lambda, \bar{\lambda}$ on $U_1 x, y$; since $y = 2x - \sqrt{5}\lambda^{-1} U_1 x$ cannot be orthogonal to $U_1 x$ ($\sqrt{5} > 2$), we get $\lambda = \pm 1$, contradicting $\RePart\lambda = 2t(U_1)/\sqrt{5}$ from $H_4 R_1 + R_1 H_4 = (4t(U_1)/\sqrt{5})I$. For equal short delays, $U_1 x = U_2 x$ forces equal signs and aligned axes ($t = 1 - u_1\cdot u_2 = 0$). By compactness, opposite signs, mixed delays, and $t \ge \epsilon$ all have spectral radius uniformly $< 1$ on $[0, r]$.
+
+For equal short delays and equal signs (probability $1/2$), multiplying $(X S_4^{-1} - R)(I_4 \otimes i\sigma_y)$ produces an $8\times 8$ skew-symmetric matrix whose determinant is the square of a monic quartic $P(X, t)$ with constant term $1/5$ (as $(G_4 R_1)^2 = -I/5$), fixed linear and cubic terms $-4c/\sqrt{5}$, and quadratic coefficient shifted by $-\frac{4s_0^2}{5}t$ from half-trace of the squared step:
+\begin{equation}\label{eq:pfaffian_quartic}
+P(X, t) = \Big(X^2 - \frac{4c}{\sqrt{5}} X + 1\Big)\Big(X^2 + \frac{1}{5}\Big) - \frac{4 s_0^2}{5} t X^2.
+\end{equation}
+At $t = 0$, the four roots are uniformly separated on $[0, r]$, and implicit differentiation around $z = e^{i\phi}$ gives $\lambda(t, u) = z\exp(-\beta t + O_r(t^2))$ with $\beta$ in~\eqref{eq:beta_def} and $\RePart\beta > 0$ (since $(z-\bar{z})(z + 1/(5z))$ has strictly negative real part). Averaging over equal signs (probability $1/2$) and uniform $t \in [0, 2]$ (density $1/2$), replacing $\lambda$ by $z e^{-\beta t}$ on $[0, \epsilon]$, and extending the elementary exponential integrals $\frac{1}{4n}\int_0^\infty (2 e^{-2n t\RePart\beta} + 2\RePart(z^{2n} e^{-2n\beta t}))\,dt$ to infinity gives~\eqref{eq:strong_Bn} with $j$-th derivative error $O_r(n^{j-3})$ ($j \le 3$). At $u = 0$, $\beta(0) = (12 + 9i)/40$ and $\phi'(0) = -3/4$, yielding~\eqref{eq:endpoint_slope}.
+\end{proof}
+
+\begin{theorem}[Critical sheet scale and three-regime field-reversal phase diagram]\label{thm:critscale}
+Let $n \to \infty$ through odd primes on the six-port bouquet with sheet count $N = N(n)$ obeying $N/n^{11} \to \infty$. Define the critical scale parameter $h_n = nN/5^n$ and let $E_{n,N}$ count the distinct strict interior extrema of the exact finite-sheet spin power $K_n(N, u)$ on $u \in (0, 1)$.
+\begin{enumerate}
+\item If $h_n \to 0$ and $(\log N)/n \to \eta \in [0, \log 5]$, then $E_{n,N}/n \to \frac{2}{\pi}(\phi(0) - \phi(e^{-\eta}))$. In particular, for polynomial $N$ ($\eta = 0$), $E_{n,N}/n \to \frac{2}{\pi}(\phi(0) - \phi(1)) = 0.40966553\ldots$.
+\item If $h_n \to \infty$, then $E_{n,N} = c_{\mathrm{lin}} n + c_{\mathrm{log}}\log n + O(1)$.
+\item If $h_n \to h \in (0, \infty)$, then $E_{n,N}/n \to \int_0^{1/5} d_h(u)\,du$, where for amplitude--speed pairs $(8ha, 2a)$ and $(b/(2|\beta|), 2b)$ ($b = -\phi' = \frac{3}{2\sqrt{(1+3u)(4-3u)}}$), denoting the larger amplitude and its speed by $(L, v)$ and the other by $(M, w)$ ($q_* = M/L$),
+\begin{equation}\label{eq:dh_integral}
+d_h(u) = \frac{1}{2\pi^2}\int_0^{2\pi} \max\!\left(v,\; \frac{w q_* |\cos x|}{\sqrt{1 - q_*^2 \sin^2 x}}\right) dx
+\end{equation}
+(taking $\max(v, w)/\pi$ at ties).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Combining Theorems~\ref{thm:firstcoeff}, \ref{thm:prime}, and~\ref{thm:strongslope} with the polynomial derivative bound on the $O(n^6/N^2)$ remainder yields, uniformly on $[0, r]$ ($r < 1$),
+\[
+\partial_u K_n(N, u) = \frac{3}{2} n\tau_n u^{n-1} + 5^{-n} 8a(u)\sin(2n\theta(u)) + \frac{1}{nN}\frac{b(u)}{2|\beta(u)|}\sin(2n\phi(u) - \psi(u)) + \calE_n(u),
+\]
+where $\tau_n = \Tr(Q^n)$, $\psi = \arg\beta$, and $|n^{-j}\calE_n^{(j)}| \le C_{j,r}(n^{-2} N^{-1} + n^{8+j} N^{-2})$. Normalizing by $5^{-n}$ (when $h_n \to \infty$) or $(nN)^{-1}$ (otherwise) yields a positive ramp $C_n u^{n-1}$ whose balancing point $r_n = C_n^{-1/(n-1)}$ converges to $R = 1/5$ in regimes~(2)--(3) and $R = e^{-\eta}$ in regime~(1). In the separate regimes (1) and (2), when $R < 1$ only one sine survives below $r_n - C/n$ (giving one simple zero per half-period), the ramp dominates strictly above $r_n + C/n$, and the width-$2C/n$ transition contains $O(1)$ zeros by the $C^2$ compactness argument of Theorem~\ref{thm:prime}. When $R = 1$ ($\eta = 0$), applying Jensen's Blaschke-product bound on the disk $|u - 1| \le 2\delta$ using $\|p\|_{[0,1]} = O(n)$ and $p(1) \sim 3n/2$ bounds zeros in $[1-\delta, 1]$ by $O(1 + n\sqrt{\delta})$, proving regime~(1) as $\delta \downarrow 0$.
+
+In the critical regime $h_n \to h \in (0, \infty)$, every $1/n$-interval in $[0, r]$ contains at most $O(1)$ zeros: in rescaled coordinates $s = n(u - u_0)$, any limiting function $A\sin(X - 2as) + B\sin(Y - 2bs) + D e^{s/u_0}$ has distinct frequencies ($b/a = \sqrt{3(1-u)/(4-3u)} < 1$), so it and its first four derivatives cannot vanish simultaneously (annihilating five distinct exponentials). On any compact interval $I \subset (0, 1/5)$, strict monotonicity of $b/a$ makes $(k\theta + l\phi)'$ vanish at most once for $(k, l) \neq (0, 0)$, so integration by parts shows that the phase pair $(2n\theta, 2n\phi - \psi)$ converges jointly to uniform angles on $\mathbb{T}^2$ with $u$ retained. At fixed $u$, double zeros satisfy $B\sin y = -A\sin x$ and $2b B\cos y = -2a A\cos x$, restricting to finitely many line segments of area zero in $\mathbb{T}^2$; off this null set simple zeros are locally stable, so sliding $1/n$-window counts converge to the uniform-angle expectation. Solving for the larger-amplitude angle $y = g_\pm(x)$ (derivatives $\pm q_*\cos x / \sqrt{1 - q_*^2\sin^2 x}$) and integrating the total variation of $vs + g_\pm(X - ws)$ via $|v - t| + |v + t| = 2\max(v, |t|)$ gives~\eqref{eq:dh_integral}. Exhausting $(0, 1/5)$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Exact boundaries of the critical transition]\label{cor:critbounds}
+The limiting critical extrema density $\int_0^{1/5} d_h(u)\,du$ of Theorem~\ref{thm:critscale} is constant at $0.08760945\ldots$ for $h \le 1/8$, strictly increasing on
+\begin{equation}\label{eq:crit_window}
+\frac{1}{8} < h < \frac{1}{12}\sqrt{\frac{21}{5}} = 0.17078251\ldots,
+\end{equation}
+and constant at $c_{\mathrm{lin}} = 0.10257245\ldots$ for $h \ge \frac{1}{12}\sqrt{21/5}$.
+\end{corollary}
+
+\begin{proof}
+Because $2b < 2a$, $d_h(u)$ strictly exceeds $2b/\pi$ once the amplitude ratio $8ha / (b/(2|\beta|))$ exceeds $b/a$ and saturates at $2a/\pi$ once that ratio reaches $1$. Substituting $|\beta| = \frac{3\sqrt{5}(1-u)}{4\sqrt{(4-3u)(5+3u)}}$, the local lower and upper thresholds $\frac{1}{4\sqrt{5}}\sqrt{\frac{5+3u}{4-3u}}$ and $\frac{1}{12}\sqrt{\frac{3(5+3u)}{5(1-u)}}$ are both strictly increasing on $[0, 1/5]$, taking minimum $1/8$ at $u = 0$ and maximum $\frac{1}{12}\sqrt{21/5}$ at $u = 1/5$. Integrating $2b/\pi$ and $2a/\pi$ over $[0, 1/5]$ yields the two plateaus.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_critical_scale_and_open_junction.pdf}
+\caption{Critical sheet-scale transition and exact $11$-tick open-junction protocol (Theorem~\ref{thm:critscale}, Corollary~\ref{cor:critbounds}, Proposition~\ref{prop:open11}). (a)~Limiting extrema density $\int_0^{1/5} d_h(u)\,du$ rising monotonically across the shaded window $h \in (1/8, \frac{1}{12}\sqrt{21/5})$ between the two exact plateaus. (b)~Exact rational $11$-tick open-junction power $X^2/11$ versus relative axis dot $d = u_1\cdot u_2$ at $u = 0$ and $u = 0.06$, with exact $6$-node Gauss--Legendre calibration points (vertical range zoomed to $[0, 0.135]$ to resolve the crossing region; the spike near $d = 1$ rises above the frame).}
+\label{fig:crit_open}
+\end{figure}
+
+\section{Double-lap cancellation and universal second-order laws}\label{sec:universal}
+
+At even ticks $n = 2L$, double laps on distinct length-$L$ circuits generate nonzero single-trace means that could enter $B_n^K$ at order $n$. The next theorem proves exact non-negative cancellation against the disjoint centering term on every regular integer clock.
+
+\begin{theorem}[Exact cancellation of centered double laps]\label{thm:doublelap}
+On any fixed regular base of Theorem~\ref{thm:early} with integer delays and even $n = 2L$, let $D_n^Y$ be the portion of $B_n^Y$ in Theorem~\ref{thm:firstcoeff} combining connected excess-$1$ unions of two ordered distinct simple length-$L$ circuits (each traversed twice) with the two-lap disjoint centering term ($0$ for $Y=J$). Summing over oriented nonreversing locally injective base paths $(T, A, B)$ of lengths $(b, a, a)$ ($1 \le b < L$, $a = L-b$) with weight $w = \frac{1}{2} q^{-2p_T - p_A - p_B}$, normalized trace $t$ on $T$, $m = 1$ (flux) or $3$ (spin), and $v = e^{-\gamma a}$,
+\begin{equation}\label{eq:double_lap_exact}
+\frac{D_n^K}{n} = \sum w v^2\,4\Var(t^2), \qquad
+\frac{D_n^J}{n} = \sum w v^2\,\frac{16b}{mn}\E\big[t^2(1 - t^2)\big].
+\end{equation}
+In particular $D_n^Y \ge 0$, $D_n^Y = O(1/n)$ uniformly in $\gamma$, and $D_n^Y$ is exponentially small on $u \le r < 1$. On the six-port bouquet ($x = n\gamma$),
+\begin{equation}\label{eq:bouquet_dl}
+n D_n^K = \begin{cases} \frac{7}{26} x^2 e^{-x} + O(n^{-1}), & \text{flux}, \\ \frac{51}{832} x^2 e^{-x} + O(n^{-1}), & \text{spin}, \end{cases} \qquad
+n D_n^J = \begin{cases} \frac{14}{13} x e^{-x} + O(n^{-1}), & \text{flux}, \\ \frac{7}{13} x e^{-x} + O(n^{-1}), & \text{spin}. \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each double lap on a length-$L$ circuit has mark $Z = 2t_{\mathrm{circuit}}^2 - 1$ with mean $\mu = 2M(e^{-\gamma L}) - 1$, where $M(v) = (1+mv)/(1+m)$ and $R(v) = (1-v)/(1+m)$. For two distinct length-$L$ circuits, their intersection is a union of paths (including isolated vertices) whose component count equals the union excess; excess $1$ corresponds to meeting at one vertex or along one proper path $T$ ($1 \le b < L$). Forming the matching graph on pairs of same-vertex positions of two formal projected circuits $C, D$ shows that its component count is exactly $\sum_i v_i(C)v_i(D) - \sum_j e_j(C)e_j(D) = -d(C,D)$; gluing along each component yields a bijection with ordered excess-$1$ unions preserving reciprocal stabilizer weights, proving exact cancellation of the independent product $\mu^2$ against the two-lap disjoint sum in $B_n^K/n$.
+
+Only the shared-path case modifies the independent mark. Conditioning on the shared transport $T$ leaves private chains $A, B$ independent with conditional mark mean $h(T) = 2[R(v) + v t^2] - 1$; its variance over $T$ equals $4v^2\Var(t^2)$, while for $J_n$ private probes have zero conditional mean and $\E_{\mathrm{probe}}\dot{t}^2 = b(1-t^2)/m$ gives $\dot{h}^2/n = 16b v^2 t^2(1-t^2)/(mn)$, proving~\eqref{eq:double_lap_exact}. Setting $z = e^{-\gamma b}$ and $Z_4 = \prod_{i\in T}(9e^{-2\gamma l_i} - 3e^{-\gamma l_i} - 1)/5$, Chebyshev moments give $4\Var(t^2) = (1-z^2)^2/2$ (flux) and $(5Z_4 + 3z + 1 - 9z^2)/4$ (spin), and $(16/m)\E[t^2(1-t^2)] = 2(1-z^4)$ (flux) and $(2+3z-5Z_4)/3$ (spin), expanding at small $\gamma$ to $2\gamma^2 b^2$, $3\gamma^2 P_T$ ($P_T = \sum_{i<j} l_i l_j$), $8\gamma b$, and $4\gamma b$ (the latter two multiplying the factor $b/n$ in~\eqref{eq:double_lap_exact} to yield $8\gamma b^2/n$ and $4\gamma b^2/n$). Because $w$ decays exponentially in $b$, $v^2 \le e^{-x/2}$ for $b \le n/4$, giving $D_n^Y = O(1/n)$ uniformly. On the six-port bouquet, stationary private replacement ($s_* = 1/40$) gives shared mass $\frac{20^2 s_*^2}{2}\sum_{p\ge 1} 6\cdot 5^{p-1-2p} = 3/80$; under the normalized shared measure, $p$ is geometric with mean $5/4$, delays have mean $4/3$, second moment $2$, and separation covariance $\frac{16}{9} + \frac{2}{9}(-1/5)^d$, yielding $\E P_T = 85/156$ and $\E b^2 = 140/39$, which substitutes directly into~\eqref{eq:bouquet_dl}.
+\end{proof}
+
+We now establish universality of the full order-$n$ second-order crossover across both parities on every mixing regular integer clock, matching the semiclassical prediction of Nagao and Saito~\cite[Eqs.~(5.9), (5.13)]{NagaoSaito07} in the six-port spin arm.
+
+\begin{theorem}[Universal second-order crossover across both parities]\label{thm:universal}
+Keep the hypotheses of Theorem~\ref{thm:early} with integer delays and a mixing base clock ($Q^r > 0$), and write $P_0 = 2\sum_{e\;\mathrm{base}} l_e$. Set $x = n\gamma$, $E = e^{-x}$, and $I(x) = \int_0^1 e^{-xt}\,dt$, and define the universal profiles
+\begin{equation}\label{eq:CY_universal}
+\begin{aligned}
+C_K^{\mathrm{mag}}(x) &= -\frac{E}{4}, &
+C_J^{\mathrm{mag}}(x) &= \frac{E - I(x)}{4}, \\
+C_K^{\mathrm{spin}}(x) &= \frac{1 + (3x - 9)E}{32}, &
+C_J^{\mathrm{spin}}(x) &= \frac{(2 - x)E - 2I(x)}{32}.
+\end{aligned}
+\end{equation}
+Then uniformly in $0 \le x \le \infty$, for all integer ticks $n \to \infty$ (both parities),
+\begin{equation}\label{eq:Bn_universal}
+B_n^Y = \frac{8n}{P_0} C_Y(n\gamma) + O(1),
+\end{equation}
+and for spin power on every compact $0 \le u \le r < 1$, $B_n^K = \frac{n}{4P_0} + \sum_U P_U^K + O_r(e^{-c_r n})$ (summing projected pairs of distinct one-edge loops at one vertex), extending Theorem~\ref{thm:strongslope} with $D_n = n/32$ to all integer ticks on the six-port bouquet.
+\end{theorem}
+
+\begin{proof}
+Divide $B_n^Y$ by $n$. Repeated-cycle embedding terms decay exponentially by Theorem~\ref{thm:early}, and double-lap pairs plus centering contribute $O(n^{-2})$ by Theorem~\ref{thm:doublelap}. By the contraction argument of Theorem~\ref{thm:strongslope} with $5$ replaced by $q$, all supports with repeated-chain cost $H \ge n/4$ are exponentially small except the finitely many individual-link pairs (which contribute $O(n^{-2})$ to $B_n^K/n$ and $O(n^{-1})$ to $B_n^J/n$). For $H < n/4$, at least one chain is free; exhausting missing-free-chain walks leaves solely the already-removed double-lap class, so every remaining pair uses every free chain once per walk and belongs to the diagonal or cross-loop families: $A T B^{\pm k} T^{-1}$ ($k \ge 1$, $T$ empty on figure-eight) or $A(BC)^j B$ ($j \ge 1$ on theta, diagonal only).
+
+\textbf{Diagonal cancellation.} Give every word in this list its fresh-link reference mark ($M(E)$ for power, $R(E)$ for response). On any rooted cyclically nonbacktracking base cycle of $p$ edges, forming the matching multigraph on unordered pairs of same-vertex positions yields exactly $-d(C)$ path components (including isolated vertices). Paths shorter than $p/8$ edges biject precisely onto the four diagonal sub-families (isolated turns $\leftrightarrow$ two free loops; disjoint forward/reversed arcs $\leftrightarrow$ $j=1$ theta and $k=1$ barbell; overlapping forward arcs $\leftrightarrow$ $j \ge 2$ theta and $k \ge 2$ figure-eight/barbell after maximal inverse stripping), while paths $\ge p/8$ cost exponentially little ($D q^{p - \lfloor p/8\rfloor - 1}$), proving exact cancellation of the reference diagonal against the one-lap embedding term $Y_{\mathrm{emb}}/n$ up to exponential error. Restoring actual repeated-link marks on singly free words changes marks by $O((1+H)^2/n)$ (exponentially small on $u \le r < 1$). On doubly free barbell ($A T B T^{-1}$) and theta ($A T B T$) words ($a + c = n - 2b$, $v = e^{-\gamma a}$, $w = e^{-\gamma c}$, $y = vw$), both words share identical stationary mass $[q(q-1)]^2 s_*^2$ ($s_* = (q P_0)^{-1}$) per projected $T$; their power marks $M(y)$ and $M(y\E g(T^2))$ (with $\E g(T^2) = 1 - 4\gamma b + O((1+b)^4\gamma^2)$) cancel at first order against $2M(y e^{-2\gamma b})$, while for response the bridge gradient $D_{\mathrm{br}}(v, w) = \kappa_m(1-v)(1-w)$ ($\kappa_1 = 0$, $\kappa_3 = 1/2$) and parallel gradient $4[R(v)M(w) + M(v)R(w)]$ sum identically to $4R(vw)$, leaving net diagonal error $O(1/n)$.
+
+\textbf{Interference and universal delay shift.} For ordered cross terms $A T B^{\pm k} T^{-1}$, orthogonal columns of $S_v$ give fixed-port junction sum $-(q-1)s_*$, canceling identically against the unrestricted bridge sum $(q-1)q(q-1)s_*\sum_{p\ge 1} q^{p-1-2p} = +(q-1)s_*$. Powered cross terms ($k \ge 2$) therefore cancel to $O(1/n)$ (exponentially small for $K_n$ on $u \le r < 1$). At $k = 1$, replacing both free path matrices by $s_*$ leaves signed masses $W_0 = -D q(q-1)s_*^2$, $\sum_{b>0} W_b = -W_0$, and first moment $\sum_{b>0} b W_b = 1/P_0$ (geometric step mean $q/(q-1)$ times uniform edge delay $P_0/D$). The cross power mark is $F(v,w) = M(v)M(w) - m R(v)R(w)$ and the response mark is $\frac{a}{n} H_A + \frac{c}{n} H_B - \frac{b}{n} D_{\mathrm{br}}(v, w)$ with $H_A = (2M(w)-1-F)/m$. Writing $G(q) = \int_0^q f(t, q-t)\,dt$ and $S_j = \sum_{a=1}^{j-1} f(a/n, (j-a)/n)$, discrete first differences satisfy $S_{n-2b} - S_n = -2b G'(1) + O((b+b^2)/n)$ uniformly in finite $x$ (treating each exponential term by monotone rectangle bounds). Summing against $W_b$ yields
+\[
+\frac{B_n^Y}{n} = -\frac{2}{P_0} G'(1) - \one_{Y=J}\frac{1}{P_0}\int_0^1 D_{\mathrm{br}}(e^{-xt}, e^{-x(1-t)})\,dt + O(n^{-1}) = \frac{8}{P_0} C_Y(x) + O(n^{-1}).
+\]
+Evaluating $G'(1)$ for $F_{\mathrm{mag}} = (v+w)/2$, $F_{\mathrm{spin}} = (-1 + 3v + 3w + 3vw)/8$, and the response integrals produces~\eqref{eq:CY_universal}--\eqref{eq:Bn_universal}. For spin power on $u \le r < 1$, $S_j$ has exact shift difference $2b/8$ up to exponential error, giving $n/(4P_0)$ plus the exceptional one-edge-loop sum.
+\end{proof}
+
+\begin{theorem}[Sharpened finite-sheet remainder]\label{thm:sharprem}
+On every fixed regular integer clock of Theorem~\ref{thm:firstcoeff}, continuing $z = 1/N$ analytically via the factorial embedding products,
+\begin{equation}\label{eq:sharp_rem}
+Y_n - Y_{0,n} - z B_n^Y = O_{D,M}(n^5 |z|^2) \qquad (|z| \le c/n^3),
+\end{equation}
+uniformly for real $\gamma \ge 0$. In particular, on every mixing clock of Theorem~\ref{thm:universal}, $Y_n = Y_{0,n} + \frac{8n}{N P_0} C_Y(n\gamma) + O(1/N + n^5/N^2)$.
+\end{theorem}
+
+\begin{proof}
+For connected pairs of excess $h \ge 2$ with $a \le 3h$ chains, Step~4 of Theorem~\ref{thm:early} already bounds $a < 3h$ by $C^h n^{3h-1}$. At $a = 3h$, every branch is trivalent: if some chain has $m_j \ge 2$, rescaling trivalent blocks by $1/r$ ($r = 2/\sqrt{q} < 1$) lets us sum one repeated chain freely, reserve a second for the total tick sum, and weight the remaining $a-2$ chains, costing $C^h n^{a-1}$; if all $m_j = 1$, no closed walk can use every chain at a trivalent vertex once (odd degree), so at least one chain is used twice by walk~$1$ alone and another twice by walk~$2$ alone, letting the two individual tick equations fix two chains and again leaving $a-2$ weighted chains for cost $C^h n^{a-1}$. Summing $C^h n^{3h-1} |z|^h$ for $h \ge 2$ gives $O(n^5 |z|^2)$, and Taylor expansions of the normalized embedding products on $|z| \le c/n^3$ fit inside $O(n^4 |z|^2)$, proving~\eqref{eq:sharp_rem}.
+\end{proof}
+
+\begin{corollary}[Unique spin sheet crossing across both parities]\label{cor:spincross}
+On every mixing regular integer clock of Theorem~\ref{thm:universal}, let $N/n^{9/2} \to \infty$. For all sufficiently large $n$ (odd or even), each of $K_n(N, u) - K_{0,n}(u)$ and $K_n(N, u) - K_n(N+1, u)$ in the spin arm has a unique zero on the entire field sweep $\gamma \in [0, \infty)$; it is simple, negative below and positive above, and obeys
+\begin{equation}\label{eq:x_star}
+n\gamma = x_* + O(1/n + n^4/N), \qquad e^{x_*} + 3x_* = 9, \qquad x_* = 1.5024456397\ldots.
+\end{equation}
+For either probe arm under $N/n^4 \to \infty$, both differences are eventually strictly negative on every compact subset of $0 < x < \infty$.
+\end{corollary}
+
+\begin{proof}
+By Cauchy's integral on a circle of radius $z/2$ inside~\eqref{eq:sharp_rem}, the $z$-derivative of the remainder is $O(n^5 z)$. Integrating along $[1/(N+1), 1/N]$ and rescaling by $P_0 N/(8n)$ or $P_0 N(N+1)/(8n)$ gives $C_Y(x) + O(\epsilon)$ with $\epsilon = 1/n + n^4/N$ (immediately proving the probe sign). For spin power, each normalized difference is a polynomial of degree $\le n$ in $u$; subtracting $[1 + (3n(1-u)-9)u^n]/32$ leaves error $O(\epsilon)$ in sup norm on $[0, 1]$, and Bernstein's interior inequality $\sqrt{u(1-u)}|P'(u)| \le C n \|P\|_\infty$ bounds the $x$-derivative error on compact $x > 0$ by $O(\sqrt{n}\,\epsilon) \to 0$. Because $C_K^{\mathrm{spin}}(x)$ has the sign of $e^x + 3x - 9$ (strictly increasing, simple root at $x_*$, separated from $0$ away from $x_*$), uniform value and local derivative convergence isolate a unique simple root satisfying~\eqref{eq:x_star}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_universal_second_order_and_double_lap.pdf}
+\caption{Universal second-order crossover and double-lap centering cancellation (Theorems~\ref{thm:doublelap} and~\ref{thm:universal}, Corollary~\ref{cor:spincross}). (a)~Universal profiles $C_Y(x)$ with unique spin zero $x_* \simeq 1.5024$ (dashed vertical line), validated against exact two-free-loop recursions on the bouquet ($P_0 = 8, n = 129$, circles/squares) and a two-vertex degree-$6$ clock ($P_0 = 20, n = 128$, triangles). (b)~Finite-tick double-lap residues $n D_n^Y$ ($n = 128$, markers) versus exact bouquet limits~\eqref{eq:bouquet_dl} (curves).}
+\label{fig:universal_dl}
+\end{figure}
+
+To access the exceptional two-short-link mechanism of Theorem~\ref{thm:strongslope} without sampling exponentially rare permutations, we isolate it on an open six-port cell with two matched absorbing loads.
+
+\begin{proposition}[Exact $11$-tick open-junction component test]\label{prop:open11}
+Connect two length-$1$ spin loops to ports $(0,1)$ and $(2,3)$ of the six-port junction~\eqref{eq:S6} and terminate ports $(4,5)$ in matched absorbing loads, yielding the $8\times 8$ contractive step matrix $W_{\mathrm{open}} = (S_4 \otimes I_2) R_4$. With equal loop signs and $X = \Tr(W_{\mathrm{open}}^{11})/2$, the axis-averaged open power $\E[X^2/11]$ is an exact rational function of $u = e^{-\gamma}$ computable from Newton's power sums of the rescaled Pfaffian quartic~\eqref{eq:pfaffian_quartic} and integrated exactly by the $6$-node Gauss--Legendre rule on $231 d^6 - 315 d^4 + 105 d^2 - 5 = 0$. Paired between $u = 0.06$ and $u = 0$,
+\begin{equation}\label{eq:open11_exact}
+\E\!\left[\frac{X(0)^2 - X(0.06)^2}{11}\right]
+= \frac{27{,}312{,}826{,}847{,}164{,}355{,}400{,}957}{3{,}585{,}591{,}912{,}269{,}592{,}285{,}156{,}250}
+\simeq +0.00761738299,
+\end{equation}
+with exact paired variance $0.00085587224$ (requiring $\approx 133$ independent random axis pairs for $3\sigma$ separation, or $6$ deterministic meridian angles). Opposite loop signs give $X \equiv 0$ at every odd return, while switching one loop to length $2$ with the length-$2$ spin attenuation $u^2$ ($\cos 2\alpha_2 = (3u^2 - 1)/2$) reverses the sign of the gain ($0.01517334$ at $u = 0.06$ versus $0.01203567$ at $u = 0$).
+\end{proposition}
+
+\begin{proof}
+Rescaling the roots of~\eqref{eq:pfaffian_quartic} by $\sqrt{5}$ gives coefficients $a_1 = a_3 = -4c$, $a_2 = 6 - 4(1-c^2)(1-d)$, $a_4 = 5$ ($d = u_1\cdot u_2$), whose power sums obey $r_k = -k a_k - \sum_{j=1}^{\min(4, k-1)} a_j r_{k-j}$ and yield $X^2/11 = r_{11}^2 / (11\cdot 5^{11})$, an exact degree-$10$ polynomial in $d$ with rational coefficients at rational $u$. Integrating even powers $d^{2j}$ as $1/(2j+1)$ yields~\eqref{eq:open11_exact} and exactness of $6$-node Gauss--Legendre quadrature (exact through degree $11$). For opposite signs, $a_1 = a_3 = 0$, so eigenvalues pair as $\pm\lambda$ and all odd traces vanish. For the mixed-delay control, inserting a transparent delay-$2$ swap port yields a $12\times 12$ open step matrix with attenuation $u^2$ on the length-$2$ loop, whose axis average is evaluated numerically via $12$-node Gauss--Legendre quadrature in \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}.
+\end{proof}
+
+\section{Microwave and photonic implementation protocols}\label{sec:protocol}
+
+The predictions of Theorems~\ref{thm:early}--\ref{thm:universal} and Proposition~\ref{prop:open11} are finite-size mathematical and numerical forecasts for ideal reflectionless scattering networks; no laboratory measurements are reported here. Two experimental architectures provide concrete hardware design baselines:
+\begin{enumerate}
+\item \emph{Coaxial microwave symplectic networks~\cite{CheDietz25}:} Che et al.~\cite[Sec.~II--III, Fig.~1]{CheDietz25} realize open microwave quantum graphs with symplectic symmetry using \texttt{COFLEX126EA} coaxial cables, T-shaped circulators of opposite orientation implementing $\pm\pi/2$ phases, matched partner bonds $L_{ij} = L_{\bar{i}\bar{j}}$ with a $\pi$ phase shift on one bond, variable $1$--$30\;\mathrm{dB}$ attenuators, and vector network analyzer (VNA) phase/amplitude readout.
+\item \emph{Programmable silicon photonics meshes~\cite{RausellCampo24}:} Rausell-Campo et al.~\cite[Fig.~1]{RausellCampo24} demonstrate universal linear multiport unitary transformations on a programmable integrated silicon photonics platform suitable for synthesizing the real symmetric orthogonal $6\times 6$ cell~\eqref{eq:S6} (requiring independent reverse routing to implement direction-odd magnetic phases or spin transport).
+\end{enumerate}
+
+\phantomsection\label{def:hw_proto}Three concrete finite-size experimental protocols follow directly from our theorems at a target $1\;\mathrm{ns}$ clock tick:
+\begin{itemize}
+\item \textbf{Protocol A (Early-time ramps and loss budget, Theorem~\ref{thm:early} \& Proposition~\ref{prop:wronskian}):} On $N = 10$ copies of the six-port cell ($30$ physical links), a $1\;\mathrm{ns}$ tick corresponds to $25.5\;\mathrm{cm}$ and $51.0\;\mathrm{cm}$ equivalent low-loss coax segments (at $3.92\;\mathrm{ns/m}$, $12.8\;\mathrm{dB}/100\;\mathrm{m}$ at $900\;\mathrm{MHz}$, i.e., $0.0327\;\mathrm{dB}$ cable loss per tick) and a $1\;\mathrm{GHz}$ phase period (mean reduced pitch $125/N\;\mathrm{MHz}$). Retaining $80\%$ raw power at ticks $n = 8, 9, 11, 12$ requires uniform per-tick attenuation $\kappa \le 0.01395, 0.01240, 0.01014, 0.00930$ ($0.121, 0.108, 0.088, 0.081\;\mathrm{dB}$ per tick; Figure~\ref{fig:hw_probe}(a)).
+\item \textbf{Protocol B ($11$-tick open-junction spin gain, Proposition~\ref{prop:open11}):} On a single six-port cell with ports $(4,5)$ matched to absorbing loads and two $1\;\mathrm{ns}$ spin loops, sweep the relative axis across the $6$ Gauss--Legendre meridian angles at paired couplings $u = 0.06$ (short angle $0.996625\;\mathrm{rad}$) and $u = 0$ ($\pi/3\;\mathrm{rad}$) to observe the $+0.007617$ gain (and opposite-sign mixed-delay control), with reduced trace accuracy $\xi \le 0.0017$ keeping calibration error below one-third of the signal.
+\item \textbf{Protocol C ($9$-tick closed-network coherent block-projection probe, Theorem~\ref{thm:universal}):} On a closed $N$-sheet spin lift at $\gamma = 2/9$ per $\mathrm{ns}$ ($x = 2$), measure the $2\times 2$ diagonal spin return blocks $Y_{aa}, Y_{bb}$ of $Y = W^9$ at tail $a$ and head $b$ of each gauged link $G$ and form
+\begin{equation}\label{eq:block_probe}
+d_{ej} = \RePart\!\left[\frac{i}{2}\Tr\!\big((G Y_{aa} G^\dagger - Y_{bb})\sigma_j\big)\right], \qquad
+\hat{J} = \frac{1}{3}\sum_{e, j} l_e d_{ej}^2.
+\end{equation}
+Because $W' = W R_* R_*'$ gives diagonal generator blocks $(i G^\dagger\sigma_j G, -i\sigma_j)$, trace cyclicity cancels the factor $9$ and yields $\E\hat{J} = J_9$ without finite-differencing nearly equal spectra (Figure~\ref{fig:hw_probe}(b)).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_hardware_protocol_loss_and_probe.pdf}
+\caption{Hardware loss budgets and closed-network coherent probe protocol (Proposition~\ref{prop:wronskian} and Section~\ref{sec:protocol}). (a)~Retained power fraction $e^{-2\kappa n}$ versus uniform per-tick insertion loss at $n = 8, 9, 11, 12$ ($80\%$ threshold dashed; $0.0327\;\mathrm{dB}$ cable floor dotted). (b)~Independent Monte Carlo closed-network $9$-tick block-projection spin probe $\hat{J}$ at $\gamma = 2/9$ ($N = 10, 25, 50$) with weighted $1/N$ fit, exact cycle limit $J_{0,9} = 0.43352$, and asymptotic large-$n$ slope $9 C_J^{\mathrm{spin}}(2)/N$ (showing that finite-$n$ positive $O(1)$ corrections still dominate at $n = 9$).}
+\label{fig:hw_probe}
+\end{figure}
+
+\section{Independent certified verification}\label{sec:numerics}
+
+All $50$-digit \texttt{python-flint} ARB constants, exact integer Bernstein prime-tick root counts, irrational-clock dynamic programming, exact $2$-sheet enumerations, $4$-sheet full-versus-compressed unitary checks, $10$-sheet avoided-crossing Schur certificates, Pfaffian quartic determinant checks, exact rational $11$-tick Newton power sums, exact double-lap balances, multi-clock universal recursions, and independent Monte Carlo sweeps are implemented and verified from scratch in \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}. Table~\ref{tab:l01_checks} records the certified outcomes (full JSON output in \texttt{data/\allowbreak verification\_\allowbreak summary.json}).
+
+\begin{table}[t]
+\centering
+\caption{Summary of independent ARB, exact rational, Bernstein, and Monte Carlo verifications (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}).}
+\label{tab:l01_checks}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+\toprule
+Verification target & Certified outcome \\
+\midrule
+$50$-digit ARB constants (Thms.~\ref{thm:prime}--\ref{thm:critscale}, Cors.~\ref{cor:critbounds}--\ref{cor:spincross}) & $c_{\mathrm{lin}} = 0.10257245$, $c_{\mathrm{log}} = -0.09746210$, $h_{\mathrm{high}} = 0.17078251$, $x_* = 1.50244564$ (bracket certified); $\beta(0) = \frac{12+9i}{40}$ ($<10^{-50}$) \\
+Integer \& irrational clocks (Cors.~\ref{cor:mixing}--\ref{cor:incomm}) & $\min (5Q)^{12} = 30{,}507{,}100 > 0$; $(1,\sqrt{2},2)$ $B_T(1)/T = 0.95348, 0.98699, 0.99795, 0.99878$ at $T = 16, 64, 256, 512$ \\
+Exact $2$-sheet enumeration \& $4$-sheet $W^n$ vs.\ $H$ (Props.~\ref{prop:shorttime}--\ref{prop:avoided}) & Exact $512$-matrix zero-field ensemble variance matches~\eqref{eq:exact_short} to $<2\times 10^{-15}$; $4$-sheet ticks $1$--$16$ err $\le 2.3\times 10^{-13}$ (mag), $1.5\times 10^{-13}$ (spin) \\
+$10$-sheet avoided-crossing certificate (Prop.~\ref{prop:avoided}) & All $10$ mag/spin tests across $\gamma \in [10^{-7}, 10^{-5}]$ strictly satisfy $|x_\pm - \hat{x}_\pm| \le E_{\mathrm{ac}}$ \\
+Exact Bernstein prime-tick spin extrema (Thm.~\ref{thm:prime}) & All $44$ primes $5 \le p \le 199$ certified; residual $E_p - (c_{\mathrm{lin}} p + c_{\mathrm{log}}\log p) \in [-0.846, +1.428]$ \\
+Pfaffian quartic \& $11$-tick open gain (Thm.~\ref{thm:strongslope}, Prop.~\ref{prop:open11}) & $8\times 8$ det err $< 2\times 10^{-15}$; exact rational gain~\eqref{eq:open11_exact} ($+0.00761738$, GL-$6$ err $<10^{-14}$); mixed control flips sign ($0.01517 \to 0.01204$) \\
+Double-lap balance \& multi-clock universality (Thms.~\ref{thm:doublelap}--\ref{thm:universal}) & Zero-field balance err $< 10^{-15}$ ($n = 2$--$100$); $n=128$ residue err $< 0.004$; universal $C_Y(x)$ err $< 0.002$ ($P_0=8$) and $< 0.003$ ($P_0=20$) \\
+Closed-network sweeps \& $9$-tick probe (Sec.~\ref{sec:protocol}) & $N=50$ $\bar{r}$: $0.529 \to 0.595$ (mag), $0.529 \to 0.656$ (spin); $9$-tick probe~\eqref{eq:block_probe} FD err $5.86\times 10^{-12}$, $J_9(N=10) = 0.470 \pm 0.016$ vs.\ $J_{0,9} = 0.4335$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+
+Three directions remain open beyond the wave-trace results established here: (i)~proving convergence of local eigenvalue spacing distributions to the exact Dyson $\mathrm{Sine}_\beta$ point processes ($\beta \in \{1, 2, 4\}$) and identifying the microscopic crossover scale $N\gamma$ rigorously; (ii)~extending the universal second-order law of Theorem~\ref{thm:universal} to higher excess ($h \ge 2$) on the square-root time scale $n \asymp \sqrt{N}$ and resolving the escaping magnetic crossing at $n\gamma \sim 2\log n$; and (iii)~determining whether non-reflectionless or lossy vertex junctions admit analogous universal clock-normalized second-order profiles.
+
+\clearpage
+\section*{Code and data availability}
+All live-verified citation metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the self-contained \texttt{python-flint} ARB, Bernstein, rational, and Monte Carlo verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable verification outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/signed-metric-lift-crossovers}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026, run on a remote research host) drafted the initial mathematical proofs and preliminary exploratory checks. A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 25--26 December 2026) re-verified all $16$ arXiv records via live API queries, downloaded and checked verbatim the primary coaxial symplectic network benchmark of Che and collaborators~\cite{CheDietz25}, implemented and executed from scratch the self-contained \texttt{python-flint} ARB, Bernstein, exact rational, and Monte Carlo verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared and revised the LaTeX manuscript and linked notation table. Two independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, high reasoning effort, 26 December 2026) conducted independent cold blind mathematical reviews of the proofs and checked selected identities and script parts; one of them also audited the style and figures. Their review findings guided revisions to the manuscript and verification code. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{BerkolaikoGnutzmann26}
+G.~Berkolaiko and S.~Gnutzmann,
+\emph{Quantum graph models of quantum chaos: an introduction and some recent applications},
+preprint (2026), \texttt{arXiv:2604.12690}.
+
+\bibitem{BerkolaikoSchanzWhitney02}
+G.~Berkolaiko, H.~Schanz, and R.~S.~Whitney,
+\emph{The Leading Off-Diagonal Correction to the Form Factor of Large Graphs},
+Phys.\ Rev.\ Lett.\ \textbf{88} (2002), 104101, doi:10.1103/PhysRevLett.88.104101, \texttt{arXiv:nlin/0107056}.
+
+\bibitem{BerkolaikoSchanzWhitney03}
+G.~Berkolaiko, H.~Schanz, and R.~S.~Whitney,
+\emph{Form factor for a family of quantum graphs: An expansion to third order},
+J.\ Phys.\ A \textbf{36} (2003), 8373--8392, doi:10.1088/0305-4470/36/31/303, \texttt{arXiv:nlin/0205014}.
+
+\bibitem{BolteHarrison03}
+J.~Bolte and J.~Harrison,
+\emph{The spin contribution to the form factor of quantum graphs},
+J.\ Phys.\ A: Math.\ Gen.\ \textbf{36} (2003), L433--L440, doi:10.1088/0305-4470/36/27/101, \texttt{arXiv:nlin/0304046}.
+
+\bibitem{BolteHarrison06}
+J.~Bolte and J.~Harrison,
+\emph{The spectral form factor for quantum graphs},
+in \emph{Quantum Graphs and Their Applications}, Contemp.\ Math.\ \textbf{415}, AMS (2006), 51--64, \texttt{arXiv:nlin/0511011}.
+
+\bibitem{CheDietz25}
+J.~Che, N.~Gluth, S.~K\"ohnes, T.~Guhr, and B.~Dietz,
+\emph{Experimental study of the distributions of off-diagonal scattering-matrix elements of quantum graphs with symplectic symmetry},
+Phys.\ Rev.\ E \textbf{112} (2025), 034208, doi:10.1103/qm3x-jvyw, \texttt{arXiv:2505.09573}.
+
+\bibitem{FriedmanKohler19}
+J.~Friedman and D.~Kohler,
+\emph{On the Relativized Alon Eigenvalue Conjecture II: Asymptotic Expansion Theorems for Walks},
+preprint (2019), \texttt{arXiv:1911.05705}.
+
+\bibitem{GnutzmannAltland04}
+S.~Gnutzmann and A.~Altland,
+\emph{Universal spectral statistics in quantum graphs},
+Phys.\ Rev.\ Lett.\ \textbf{93} (2004), 194101, doi:10.1103/PhysRevLett.93.194101, \texttt{arXiv:nlin/0402029}.
+
+\bibitem{KottosSmilansky99}
+T.~Kottos and U.~Smilansky,
+\emph{Periodic Orbit Theory and Spectral Statistics for Quantum Graphs},
+Ann.\ Phys.\ \textbf{274} (1999), 76--124, doi:10.1006/aphy.1999.5904, \texttt{arXiv:chao-dyn/9812005}.
+
+\bibitem{MaltsevOsman26}
+A.~Maltsev and M.~Osman,
+\emph{Mesoscopic Linear Statistics for Two Ensembles of Random Generalised Quantum Graphs},
+preprint (2026), \texttt{arXiv:2607.02356}.
+
+\bibitem{NagaoSaito03}
+T.~Nagao and K.~Saito,
+\emph{Form Factor of a Quantum Graph in a Weak Magnetic Field},
+Phys.\ Lett.\ A \textbf{311} (2003), 353--358, doi:10.1016/S0375-9601(03)00496-1, \texttt{arXiv:nlin/0211006}.
+
+\bibitem{NagaoSaito07}
+T.~Nagao and K.~Saito,
+\emph{Semiclassical Approach to Parametric Spectral Correlation with Spin $1/2$},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{40} (2007), 12055, doi:10.1088/1751-8113/40/40/004, \texttt{arXiv:0707.2276}.
+
+\bibitem{NagataSuzuki26}
+N.~Nagata and R.~Suzuki,
+\emph{Growing-time trace fluctuations and self-averaging form factors of Grover walks on random lifts},
+preprint (2026), \texttt{arXiv:2610.36320}.
+
+\bibitem{PuderParzanchevski15}
+D.~Puder and O.~Parzanchevski,
+\emph{Measure Preserving Words are Primitive},
+J.\ Amer.\ Math.\ Soc.\ \textbf{28} (2015), 63--97, doi:10.1090/S0894-0347-2014-00796-7, \texttt{arXiv:1202.3269}.
+
+\bibitem{RausellCampo24}
+J.~R.~Rausell-Campo, D.~P\'erez-L\'opez, and J.~Capmany~Francoy,
+\emph{Programming universal unitary transformations on a general-purpose silicon photonics platform},
+preprint (2024), \texttt{arXiv:2407.03235}.
+
+\bibitem{SaitoNagao06}
+K.~Saito and T.~Nagao,
+\emph{Spectral Form Factor for Chaotic Dynamics in a Weak Magnetic Field},
+Phys.\ Lett.\ A \textbf{352} (2006), 380--385, doi:10.1016/j.physleta.2005.12.027, \texttt{arXiv:nlin/0505055}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of Notation}\label{sec:notation}
+
+Every recurring symbol and named convention used in the manuscript is listed below, with separate entries where the same letter denotes distinct objects across sections.
+
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$d$, $q$, $D$, $l_e$, $M$, $N$ & Base degree, branching $d-1$, directed ports, edge length, max length, and sheets & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[def:base_params]{Def., p.~\pageref*{def:base_params}} \\
+$S_v$, $s$, $G_e$, $\epsilon_e$, $\gamma$ & Vertex conference scatterer, spin rank ($1,2$), link transport, edge sign, and coupling & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[def:gauge_arms]{Def., p.~\pageref*{def:gauge_arms}} \\
+$\phi_e$, $\alpha_e$, $u_e$, $\sigma$, $H_e$ & Magnetic phase, spin angle, axis, Pauli vector, and probe generator & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[def:gauge_arms]{Def., p.~\pageref*{def:gauge_arms}} \\
+$U(k)$, $F(k)$, $c_L$, $X_T$, $\nu$ & Bond operator, trace series, length weight, unit-window trace, and secular measure & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[eq:wave_trace]{Eq.~(\ref*{eq:wave_trace})} \\
+$\calL$, $P_0$, $P$, $W$, $B_T(f)$ & Total lifted length, base/lifted phase dimensions, one-tick unitary, and cycle sum & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[def:one_tick]{Def., p.~\pageref*{def:one_tick}} \\
+$A(L)$, $J(L)$ & Crossover power and parametric probe profiles & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[eq:AJ_profiles]{Eq.~(\ref*{eq:AJ_profiles})} \\
+$R$, $H_{\mathrm{emb}}$, $\delta$, $h$, $a$, $b$, $C(x)$, $f_\mu$, $U_0$, $U_1$ & Embedding count, factorial ratio bound, support excess, chain/branch counts, formal contraction, and remainder bounds & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[thm:early]{Thm.~\ref*{thm:early}} \\
+$Q$, $\eta_Q$ & Classical one-tick clock matrix and mixing contraction gap & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[cor:mixing]{Cor.~\ref*{cor:mixing}} \\
+$P_b$, $D_l$, $\mu$, $K(z)$ & Nonbacktracking base matrix, length diagonal, cycle measure, and Laplace operator & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[cor:incomm]{Cor.~\ref*{cor:incomm}} \\
+$j_e(H)$, $w_e$, $g_i$, $r_i$, $\bar{r}$, $\kappa$ & Edge current, edge weight, spacing, ratio, mean ratio, and amplitude attenuation & \hyperref[sec:model]{Sec.~\ref*{sec:model}} & \hyperref[prop:wronskian]{Prop.~\ref*{prop:wronskian}} \\
+$S$, $S_{\mathrm{sign}}$ & Six-port bouquet scattering matrix and sign matrix & \hyperref[sec:sixport]{Sec.~\ref*{sec:sixport}} & \hyperref[eq:S6]{Eq.~(\ref*{eq:S6})} \\
+$u$, $C_{\mathrm{mix}}$, $D_2$ & Field coordinate $e^{-\gamma}$, mixed two-loop expectation, and double-lap squared mark & \hyperref[sec:sixport]{Sec.~\ref*{sec:sixport}} & \hyperref[prop:shorttime]{Prop.~\ref*{prop:shorttime}} \\
+$S_*$, $R$, $V$, $H$, $x_1$, $x_2$, $a_{\max}$, $b_e$, $Z$, $E_{\mathrm{ac}}$ & Extended scatterer, link-swap involution, isometry, compressed operator, isolated pair, max norm, coupling, and certificate & \hyperref[sec:sixport]{Sec.~\ref*{sec:sixport}} & \hyperref[prop:avoided]{Prop.~\ref*{prop:avoided}} \\
+$K_n$, $J_n$, $Y_{0,n}$, $B_n^Y$, $P_C$, $d(C)$, $d(C,D)$, $Y_{\mathrm{emb}}$, $Y_{\mathrm{dis}}$ & Normalized power/probe, cycle limit, first $1/N$ coefficient, support weight, and embedding/disjoint terms & \hyperref[sec:sixport]{Sec.~\ref*{sec:sixport}} & \hyperref[thm:firstcoeff]{Thm.~\ref*{thm:firstcoeff}} \\
+$p$, $E_p$, $\theta(u)$, $a(u)$, $c_{\mathrm{lin}}$, $c_{\mathrm{log}}$, $\tau_p$ & Prime tick, extrema count, cycle angle, cycle speed, asymptotic slopes, and $\Tr(Q^p)$ & \hyperref[sec:strong]{Sec.~\ref*{sec:strong}} & \hyperref[thm:prime]{Thm.~\ref*{thm:prime}} \\
+$c$, $s_0$, $\phi(u)$, $z$, $\beta(u)$, $D_n$, $P(X,t)$ & Spin cosine/sine, exceptional phase, $e^{i\phi}$, decay rate, offset, and Pfaffian quartic & \hyperref[sec:strong]{Sec.~\ref*{sec:strong}} & \hyperref[thm:strongslope]{Thm.~\ref*{thm:strongslope}} \\
+$n$, $h_n$, $E_{n,N}$, $b(u)$, $d_h(u)$, $\psi$, $\calE_n$ & Odd prime tick, critical scale $nN/5^n$, exact extrema, phase speed, density, $\arg\beta$, and error & \hyperref[sec:strong]{Sec.~\ref*{sec:strong}} & \hyperref[thm:critscale]{Thm.~\ref*{thm:critscale}} \\
+$D_n^Y$, $M(v)$, $R(v)$, $Z_4$, $P_T$ & Centered double-lap residue, second-moment functions, $U_4$ factor, and delay pairs & \hyperref[sec:universal]{Sec.~\ref*{sec:universal}} & \hyperref[thm:doublelap]{Thm.~\ref*{thm:doublelap}} \\
+$x$, $E$, $I(x)$, $C_Y(x)$, $W_b$, $D_{\mathrm{br}}$ & Scaled field $n\gamma$, $e^{-x}$, integral, universal profiles, bridge mass, and bridge mark & \hyperref[sec:universal]{Sec.~\ref*{sec:universal}} & \hyperref[thm:universal]{Thm.~\ref*{thm:universal}} \\
+$z$ & Reciprocal sheet variable $1/N$ in analytic continuation & \hyperref[sec:universal]{Sec.~\ref*{sec:universal}} & \hyperref[thm:sharprem]{Thm.~\ref*{thm:sharprem}} \\
+$x_*$ & Unique spin crossing root satisfying $e^{x_*} + 3x_* = 9$ & \hyperref[sec:universal]{Sec.~\ref*{sec:universal}} & \hyperref[eq:x_star]{Eq.~(\ref*{eq:x_star})} \\
+$W_{\mathrm{open}}$, $r_k$, $d$ & Open six-port contractive map, rescaled Pfaffian power sums, and relative axis dot $u_1\cdot u_2$ & \hyperref[sec:universal]{Sec.~\ref*{sec:universal}} & \hyperref[prop:open11]{Prop.~\ref*{prop:open11}} \\
+$d_{ej}$, $\hat{J}$ & Diagonal block-projection derivative and closed-network coherent spin probe & \hyperref[sec:protocol]{Sec.~\ref*{sec:protocol}} & \hyperref[eq:block_probe]{Eq.~(\ref*{eq:block_probe})} \\
+\end{longtable}
+
+\end{document}
