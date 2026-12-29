@@ -18,7 +18,7 @@ We establish rigorous finite-size laws for the connected spectral form factor $K
 ## Repository Contents
 
 - `tex/main.tex` — Complete self-contained LaTeX manuscript (8 Theorems, 5 Corollaries, 4 Propositions, linked Table of Notation).
-- `tex/main.pdf` — Compiled manuscript.
+- [`tex/main.pdf`](tex/main.pdf) — Compiled manuscript.
 - `tex/figures/*.pdf` — Six vector PDF figures regenerated from `code/verify_and_plot.py`.
 - `code/verify_and_plot.py` — Independent `python-flint` ARB, exact integer Bernstein, exact rational, and Monte Carlo verification and figure-generation script.
 - `data/verification_summary.json` — Machine-readable summary of all certified checks.
